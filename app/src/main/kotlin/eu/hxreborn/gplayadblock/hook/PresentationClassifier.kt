@@ -1,5 +1,6 @@
 package eu.hxreborn.gplayadblock.hook
 
+import eu.hxreborn.gplayadblock.Logger
 import eu.hxreborn.gplayadblock.discovery.ResolvedTargets
 import eu.hxreborn.gplayadblock.hook.ProtoWire.LENGTH_DELIMITED
 import eu.hxreborn.gplayadblock.hook.ProtoWire.VARINT
@@ -29,14 +30,76 @@ class PresentationClassifier(
 
     override fun classify(presentation: Any): Int {
         cases[presentation]?.let { return it }
+        val kind = presentationKindField.getInt(presentation)
         val result =
-            when (presentationKindField.getInt(presentation)) {
+            when (kind) {
                 CLUSTER_PRESENTATION -> clusterCase(presentation)
                 CARD_PRESENTATION -> cardCase(presentation)
                 else -> 0
             }
         cases[presentation] = result
+        logForDiscovery(presentation, kind, result)
         return result
+    }
+
+    // Temporary: prints readable strings of each shelf so its identifier can be found.
+    private fun logForDiscovery(
+        presentation: Any,
+        kind: Int,
+        result: Int,
+    ) {
+        try {
+            val payload = presentationPayloadField.get(presentation) ?: return
+            val line =
+                when (kind) {
+                    CLUSTER_PRESENTATION -> {
+                        if (!clusterCaseField.declaringClass.isInstance(payload)) return
+                        val logs =
+                            clusterServerLogsField.get(payload)?.let {
+                                byteStringToByteArrayMethod.invoke(it) as? ByteArray
+                            }
+                        val generic =
+                            clusterPayloadField.get(payload)?.takeIf {
+                                protobufToByteArrayMethod.declaringClass.isInstance(it)
+                            }?.let { protobufToByteArrayMethod.invoke(it) as? ByteArray }
+                        "cluster case=${clusterCaseField.getInt(payload)} result=$result " +
+                            "logs=[${readableRuns(logs)}] payload=[${readableRuns(generic)}]"
+                    }
+
+                    CARD_PRESENTATION -> {
+                        if (!cardKindField.declaringClass.isInstance(payload)) return
+                        val bytes =
+                            cardPayloadField.get(payload)?.takeIf {
+                                protobufToByteArrayMethod.declaringClass.isInstance(it)
+                            }?.let { protobufToByteArrayMethod.invoke(it) as? ByteArray }
+                        "card kind=${cardKindField.getInt(payload)} result=$result " +
+                            "payload=[${readableRuns(bytes)}]"
+                    }
+
+                    else -> {
+                        return
+                    }
+                }
+            Logger.info("DISCOVERY $line")
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun readableRuns(bytes: ByteArray?): String {
+        if (bytes == null) return ""
+        val runs = mutableListOf<String>()
+        val current = StringBuilder()
+        for (byte in bytes) {
+            val code = byte.toInt() and 0xFF
+            if (code in 0x20..0x7E) {
+                current.append(code.toChar())
+            } else {
+                if (current.length >= DISCOVERY_MIN_RUN) runs += current.toString()
+                current.setLength(0)
+            }
+        }
+        if (current.length >= DISCOVERY_MIN_RUN) runs += current.toString()
+        return runs.joinToString(" | ").take(DISCOVERY_MAX_CHARS)
     }
 
     fun isAd(case: Int): Boolean =
@@ -177,6 +240,8 @@ class PresentationClassifier(
                 adPresenceField = targets.adPresenceField.resolve(classLoader),
             )
 
+        private const val DISCOVERY_MIN_RUN = 5
+        private const val DISCOVERY_MAX_CHARS = 700
         val AD_CLUSTER_CASES = setOf(69, 85, 86, 224)
         const val CLUSTER_PRESENTATION = 1
         const val CARD_PRESENTATION = 2
