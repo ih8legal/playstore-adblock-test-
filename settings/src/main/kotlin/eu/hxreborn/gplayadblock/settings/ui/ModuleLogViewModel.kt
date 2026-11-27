@@ -1,0 +1,34 @@
+package eu.hxreborn.gplayadblock.settings.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import eu.hxreborn.gplayadblock.settings.log.LogRead
+import eu.hxreborn.gplayadblock.settings.log.ModuleLogReader
+import eu.hxreborn.gplayadblock.settings.log.ModuleLogState
+import eu.hxreborn.gplayadblock.settings.log.parseModuleLog
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+class ModuleLogViewModel : ViewModel() {
+    private val reader = ModuleLogReader()
+    private val _state = MutableStateFlow(ModuleLogState())
+    val state: StateFlow<ModuleLogState> = _state.asStateFlow()
+    private var job: Job? = null
+
+    fun refresh() {
+        if (job?.isActive == true) return
+        job =
+            viewModelScope.launch {
+                _state.value = _state.value.copy(loading = true)
+                _state.value =
+                    when (val read = reader.read()) {
+                        LogRead.Denied -> ModuleLogState(loading = false, denied = true)
+                        is LogRead.Lines ->
+                            ModuleLogState(loading = false, entries = parseModuleLog(read.lines))
+                    }
+            }
+    }
+}
