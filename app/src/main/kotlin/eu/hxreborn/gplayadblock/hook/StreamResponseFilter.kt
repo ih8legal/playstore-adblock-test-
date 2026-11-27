@@ -60,6 +60,7 @@ object StreamResponseFilter {
         private val transformer: ResponseTransformer,
     ) {
         fun intercept(chain: XposedInterface.Chain): Any? {
+            Logger.info("DISCOVERY response callback=$callbackName")
             val replacement =
                 try {
                     chain.getArg(0)?.let(transformer::transform)
@@ -110,15 +111,23 @@ object StreamResponseFilter {
                     .filterNotNull()
                     .filter(nodeWrapperClass::isInstance)
                     .toList()
-            if (nodeWrappers.isEmpty()) return null
+            val listSizes = lists.values.map { it.size }
+            if (nodeWrappers.isEmpty()) {
+                Logger.info("DISCOVERY response listSizes=$listSizes nodes=0")
+                return null
+            }
 
             val decodedNodes = IdentityHashMap<Any, Any>()
             val presentationRewrites = IdentityHashMap<Any, Any>()
             val removableCasesById = LinkedHashMap<Any, Int>()
+            var decodedCount = 0
+            var presentationCount = 0
             for (wrapper in nodeWrappers) {
                 val decoded = decodeNode(wrapper) ?: continue
+                decodedCount++
                 decodedNodes[wrapper] = decoded
                 val presentation = nodePresentationField.get(decoded) ?: continue
+                presentationCount++
                 classifier.strippedPresentation(presentation, editor)?.let { stripped ->
                     presentationRewrites[wrapper] = stripped
                 }
@@ -127,6 +136,10 @@ object StreamResponseFilter {
                 val id = nodeIdField.get(wrapper) ?: continue
                 removableCasesById[id] = case
             }
+            Logger.info(
+                "DISCOVERY response listSizes=$listSizes nodes=${nodeWrappers.size} " +
+                    "decoded=$decodedCount withPresentation=$presentationCount",
+            )
             if (removableCasesById.isEmpty() && presentationRewrites.isEmpty()) return null
 
             val decodedRoots = IdentityHashMap<Any, Any>()
