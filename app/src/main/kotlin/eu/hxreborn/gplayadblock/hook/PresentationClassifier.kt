@@ -42,47 +42,82 @@ class PresentationClassifier(
         return result
     }
 
-    // Temporary: prints readable strings of each shelf so its identifier can be found.
+    // Temporary: prints readable strings of every presentation so shelf identifiers can be found.
     private fun logForDiscovery(
         presentation: Any,
         kind: Int,
         result: Int,
     ) {
         try {
-            val payload = presentationPayloadField.get(presentation) ?: return
+            val payload = presentationPayloadField.get(presentation)
             val line =
-                when (kind) {
-                    CLUSTER_PRESENTATION -> {
-                        if (!clusterCaseField.declaringClass.isInstance(payload)) return
+                when {
+                    kind == CLUSTER_PRESENTATION &&
+                        clusterCaseField.declaringClass.isInstance(payload) -> {
                         val logs =
                             clusterServerLogsField.get(payload)?.let {
                                 byteStringToByteArrayMethod.invoke(it) as? ByteArray
                             }
-                        val generic =
-                            clusterPayloadField.get(payload)?.takeIf {
-                                protobufToByteArrayMethod.declaringClass.isInstance(it)
-                            }?.let { protobufToByteArrayMethod.invoke(it) as? ByteArray }
+                        val generic = protoBytes(clusterPayloadField.get(payload))
                         "cluster case=${clusterCaseField.getInt(payload)} result=$result " +
                             "logs=[${readableRuns(logs)}] payload=[${readableRuns(generic)}]"
                     }
 
-                    CARD_PRESENTATION -> {
-                        if (!cardKindField.declaringClass.isInstance(payload)) return
-                        val bytes =
-                            cardPayloadField.get(payload)?.takeIf {
-                                protobufToByteArrayMethod.declaringClass.isInstance(it)
-                            }?.let { protobufToByteArrayMethod.invoke(it) as? ByteArray }
+                    kind == CARD_PRESENTATION &&
+                        cardKindField.declaringClass.isInstance(payload) -> {
+                        val bytes = protoBytes(cardPayloadField.get(payload))
                         "card kind=${cardKindField.getInt(payload)} result=$result " +
                             "payload=[${readableRuns(bytes)}]"
                     }
 
                     else -> {
-                        return
+                        "other kind=$kind result=$result ${describe(payload)}"
                     }
                 }
             Logger.info("DISCOVERY $line")
-        } catch (_: Exception) {
+        } catch (exception: Exception) {
+            Logger.info("DISCOVERY failed kind=$kind: $exception")
         }
+    }
+
+    private fun protoBytes(value: Any?): ByteArray? =
+        value
+            ?.takeIf { protobufToByteArrayMethod.declaringClass.isInstance(it) }
+            ?.let { protobufToByteArrayMethod.invoke(it) as? ByteArray }
+
+    private fun describe(payload: Any?): String {
+        if (payload == null) return "payload=null"
+        val parts =
+            payload.javaClass.declaredFields
+                .filterNot { java.lang.reflect.Modifier.isStatic(it.modifiers) }
+                .mapNotNull { field ->
+                    try {
+                        field.isAccessible = true
+                        val value = field.get(payload) ?: return@mapNotNull null
+                        when {
+                            value is CharSequence || value is Number || value is Boolean -> {
+                                "${field.name}=$value"
+                            }
+
+                            byteStringToByteArrayMethod.declaringClass.isInstance(value) -> {
+                                val bytes = byteStringToByteArrayMethod.invoke(value) as? ByteArray
+                                "${field.name}=<${readableRuns(bytes)}>"
+                            }
+
+                            protobufToByteArrayMethod.declaringClass.isInstance(value) -> {
+                                "${field.name}=<${readableRuns(protoBytes(value))}>"
+                            }
+
+                            else -> {
+                                null
+                            }
+                        }
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+        val summary = parts.joinToString(" ")
+        return "class=${payload.javaClass.name} $summary".take(DISCOVERY_MAX_CHARS)
     }
 
     private fun readableRuns(bytes: ByteArray?): String {
