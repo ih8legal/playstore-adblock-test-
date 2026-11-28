@@ -9,6 +9,13 @@ interface RemovalPolicy {
 
     fun orderingContext(parent: Any): Any? = null
 
+    // Temporary discovery hook.
+    fun dumpNode(
+        index: Int,
+        node: Any,
+        hasPresentation: Boolean,
+    ) = Unit
+
     fun strippedPresentation(
         presentation: Any,
         editor: ProtoEditor,

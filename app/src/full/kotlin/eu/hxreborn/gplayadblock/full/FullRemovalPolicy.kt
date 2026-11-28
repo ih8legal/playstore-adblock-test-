@@ -47,6 +47,12 @@ class FullRemovalPolicy internal constructor(
         return case
     }
 
+    override fun dumpNode(
+        index: Int,
+        node: Any,
+        hasPresentation: Boolean,
+    ) = sponsored.dumpNode(index, node, hasPresentation)
+
     override fun isRemovable(case: Int): Boolean =
         sponsored.isRemovable(case) ||
             case == EDITORIAL_PROMOTION_CARD ||

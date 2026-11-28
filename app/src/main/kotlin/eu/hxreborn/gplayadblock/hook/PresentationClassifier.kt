@@ -81,7 +81,7 @@ class PresentationClassifier(
     }
 
     // Temporary: readable strings of the whole node, so shelf titles can be found.
-    fun dumpNode(
+    override fun dumpNode(
         index: Int,
         node: Any,
         hasPresentation: Boolean,
