@@ -80,6 +80,20 @@ class PresentationClassifier(
         }
     }
 
+    // Temporary: readable strings of the whole node, so shelf titles can be found.
+    fun dumpNode(
+        index: Int,
+        node: Any,
+        hasPresentation: Boolean,
+    ) {
+        try {
+            val text = readableRuns(protoBytes(node), NODE_MAX_CHARS)
+            Logger.info("DISCOVERY node #$index presentation=$hasPresentation strings=[$text]")
+        } catch (exception: Exception) {
+            Logger.info("DISCOVERY node #$index failed: $exception")
+        }
+    }
+
     private fun protoBytes(value: Any?): ByteArray? =
         value
             ?.takeIf { protobufToByteArrayMethod.declaringClass.isInstance(it) }
@@ -120,7 +134,10 @@ class PresentationClassifier(
         return "class=${payload.javaClass.name} $summary".take(DISCOVERY_MAX_CHARS)
     }
 
-    private fun readableRuns(bytes: ByteArray?): String {
+    private fun readableRuns(
+        bytes: ByteArray?,
+        limit: Int = DISCOVERY_MAX_CHARS,
+    ): String {
         if (bytes == null) return ""
         val runs = mutableListOf<String>()
         val current = StringBuilder()
@@ -134,7 +151,7 @@ class PresentationClassifier(
             }
         }
         if (current.length >= DISCOVERY_MIN_RUN) runs += current.toString()
-        return runs.joinToString(" | ").take(DISCOVERY_MAX_CHARS)
+        return runs.joinToString(" | ").take(limit)
     }
 
     fun isAd(case: Int): Boolean =
@@ -277,6 +294,7 @@ class PresentationClassifier(
 
         private const val DISCOVERY_MIN_RUN = 5
         private const val DISCOVERY_MAX_CHARS = 700
+        private const val NODE_MAX_CHARS = 1500
         val AD_CLUSTER_CASES = setOf(69, 85, 86, 224)
         const val CLUSTER_PRESENTATION = 1
         const val CARD_PRESENTATION = 2

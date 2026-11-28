@@ -126,7 +126,13 @@ object StreamResponseFilter {
                 val decoded = decodeNode(wrapper) ?: continue
                 decodedCount++
                 decodedNodes[wrapper] = decoded
-                val presentation = nodePresentationField.get(decoded) ?: continue
+                val presentation = nodePresentationField.get(decoded)
+                (classifier as? PresentationClassifier)?.dumpNode(
+                    decodedCount,
+                    decoded,
+                    presentation != null,
+                )
+                if (presentation == null) continue
                 presentationCount++
                 classifier.strippedPresentation(presentation, editor)?.let { stripped ->
                     presentationRewrites[wrapper] = stripped
