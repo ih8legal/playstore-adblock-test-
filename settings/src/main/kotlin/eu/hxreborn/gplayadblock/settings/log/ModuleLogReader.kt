@@ -56,6 +56,8 @@ class ModuleLogReader(
         private const val SCRIPT =
             "echo $SHELL_STARTED; " +
                 "cat /data/adb/*/log/modules_*.log 2>/dev/null; " +
+                "cat /data/data/com.android.vending/files/gplayadblock-discovery.log " +
+                "2>/dev/null; " +
                 "logcat -d -s $MODULE_LOG_TAG:V 2>/dev/null"
     }
 }
