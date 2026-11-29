@@ -13,11 +13,14 @@ object Logger {
         level: Int,
         msg: String,
         t: Throwable? = null,
-    ) = if (t != null) module.log(level, TAG, msg, t) else module.log(level, TAG, msg)
+    ) {
+        if (t != null) module.log(level, TAG, msg, t) else module.log(level, TAG, msg)
+        appendDiscovery("${t?.let { "$msg: $it" } ?: msg}")
+    }
 
     fun info(msg: String) {
         module.log(Log.INFO, TAG, msg)
-        if (msg.startsWith(DISCOVERY_PREFIX)) appendDiscovery(msg)
+        appendDiscovery(msg)
     }
 
     // Temporary: LSPosed's log buffer rotates and drops lines, so discovery lines also go to a file
@@ -36,7 +39,6 @@ object Logger {
         }
     }
 
-    private const val DISCOVERY_PREFIX = "DISCOVERY"
     private const val DISCOVERY_DIR = "/data/data/com.android.vending/files"
     private const val DISCOVERY_FILE = "gplayadblock-discovery.log"
     private const val DISCOVERY_MAX_BYTES = 3_000_000L
