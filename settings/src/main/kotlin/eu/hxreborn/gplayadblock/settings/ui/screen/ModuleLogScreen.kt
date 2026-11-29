@@ -111,7 +111,13 @@ fun ModuleLogScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var minLevel by rememberSaveable { mutableStateOf(ALL_LEVELS) }
     var wrap by rememberSaveable { mutableStateOf(true) }
-    LaunchedEffect(Unit) { onRefresh() }
+    LaunchedEffect(Unit) {
+        // Poll while the screen is open so new lines appear without reopening the app.
+        while (true) {
+            onRefresh()
+            kotlinx.coroutines.delay(3_000)
+        }
+    }
     val visible =
         remember(state.entries, query, minLevel) {
             val floor = rank(minLevel)
@@ -276,7 +282,13 @@ private fun LogList(
     val showJump by remember {
         derivedStateOf { listState.canScrollForward || listState.canScrollBackward }
     }
-    LaunchedEffect(visible.size) { listState.scrollToItem(visible.lastIndex) }
+    var followTail by remember { mutableStateOf(true) }
+    LaunchedEffect(listState.isScrollInProgress) {
+        if (!listState.isScrollInProgress) followTail = !listState.canScrollForward
+    }
+    LaunchedEffect(visible.size) {
+        if (followTail && visible.isNotEmpty()) listState.scrollToItem(visible.lastIndex)
+    }
     val consoleStyle =
         MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace, fontSize = 11.sp)
     val bodyStyle =

@@ -25,7 +25,15 @@ class ModuleLogViewModel : ViewModel() {
                 _state.value = _state.value.copy(loading = true)
                 _state.value =
                     when (val read = reader.read()) {
-                        LogRead.Denied -> ModuleLogState(loading = false, denied = true)
+                        LogRead.Denied -> {
+                            // A transient su failure must not wipe what is already shown.
+                            if (_state.value.entries.isEmpty()) {
+                                ModuleLogState(loading = false, denied = true)
+                            } else {
+                                _state.value.copy(loading = false)
+                            }
+                        }
+
                         is LogRead.Lines ->
                             ModuleLogState(loading = false, entries = parseModuleLog(read.lines))
                     }

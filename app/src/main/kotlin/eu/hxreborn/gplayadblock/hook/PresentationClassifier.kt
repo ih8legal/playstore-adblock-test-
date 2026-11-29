@@ -111,6 +111,10 @@ class PresentationClassifier(
         try {
             val text = readableRuns(protoBytes(node), NODE_MAX_CHARS)
             Logger.info("DISCOVERY node #$index presentation=$hasPresentation strings=[$text]")
+            val full = readableRuns(protoBytes(node), HIT_MAX_CHARS)
+            if (HIT_WORDS.any { full.contains(it, ignoreCase = true) }) {
+                Logger.info("DISCOVERY HIT node #$index strings=[$full]")
+            }
         } catch (exception: Exception) {
             Logger.info("DISCOVERY node #$index failed: $exception")
         }
@@ -315,8 +319,10 @@ class PresentationClassifier(
             )
 
         private const val DISCOVERY_MIN_RUN = 5
-        private const val DISCOVERY_MAX_CHARS = 700
-        private const val NODE_MAX_CHARS = 1500
+        private const val DISCOVERY_MAX_CHARS = 1500
+        private const val HIT_MAX_CHARS = 12_000
+        private val HIT_WORDS = listOf("webtoon", "webcomic", "where to read")
+        private const val NODE_MAX_CHARS = 4000
         val AD_CLUSTER_CASES = setOf(69, 85, 86, 224)
         const val CLUSTER_PRESENTATION = 1
         const val CARD_PRESENTATION = 2

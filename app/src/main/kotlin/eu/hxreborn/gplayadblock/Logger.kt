@@ -30,7 +30,12 @@ object Logger {
         try {
             val dir = File(DISCOVERY_DIR).apply { mkdirs() }
             val file = File(dir, DISCOVERY_FILE)
-            if (file.length() > DISCOVERY_MAX_BYTES) file.delete()
+            if (file.length() > DISCOVERY_MAX_BYTES) {
+                // Rotate instead of deleting so history survives; the viewer reads both files.
+                val old = File(dir, "$DISCOVERY_FILE.1")
+                old.delete()
+                file.renameTo(old)
+            }
             val time = SimpleDateFormat("HH:mm:ss.SSS", Locale.US).format(Date())
             val pid = android.os.Process.myPid()
             file.appendText("$time $pid $pid I $TAG: $msg\n")
@@ -41,7 +46,7 @@ object Logger {
 
     private const val DISCOVERY_DIR = "/data/data/com.android.vending/files"
     private const val DISCOVERY_FILE = "gplayadblock-discovery.log"
-    private const val DISCOVERY_MAX_BYTES = 3_000_000L
+    private const val DISCOVERY_MAX_BYTES = 8_000_000L
 
     fun warn(
         msg: String,
