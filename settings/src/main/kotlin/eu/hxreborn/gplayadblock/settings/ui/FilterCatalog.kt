@@ -67,6 +67,16 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_PRE_REGISTRATION_GAMES -> R.string.hide_pre_registration_games
             FilterSwitch.HIDE_SEARCH_PROMOTIONS -> R.string.hide_search_promotions
             FilterSwitch.SORT_SEARCH_RESULTS -> R.string.sort_search_results
+            FilterSwitch.EXP_CLUSTER_216 -> R.string.exp_cluster_216
+            FilterSwitch.EXP_CLUSTER_106 -> R.string.exp_cluster_106
+            FilterSwitch.EXP_CLUSTER_141 -> R.string.exp_cluster_141
+            FilterSwitch.EXP_CLUSTER_142 -> R.string.exp_cluster_142
+            FilterSwitch.EXP_CLUSTER_90 -> R.string.exp_cluster_90
+            FilterSwitch.EXP_CLUSTER_140 -> R.string.exp_cluster_140
+            FilterSwitch.EXP_CARD_63 -> R.string.exp_card_63
+            FilterSwitch.EXP_CARD_88 -> R.string.exp_card_88
+            FilterSwitch.EXP_CARD_133 -> R.string.exp_card_133
+            FilterSwitch.EXP_CARD_103 -> R.string.exp_card_103
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -106,6 +116,47 @@ internal val FilterSwitch.summaryRes: Int
             FilterSwitch.SORT_SEARCH_RESULTS -> {
                 R.string.sort_search_results_summary
             }
+
+            FilterSwitch.EXP_CLUSTER_216 -> {
+                R.string.exp_cluster_216_summary
+            }
+
+            FilterSwitch.EXP_CLUSTER_106 -> {
+                R.string.exp_cluster_106_summary
+            }
+
+            FilterSwitch.EXP_CLUSTER_141 -> {
+                R.string.exp_cluster_141_summary
+            }
+
+            FilterSwitch.EXP_CLUSTER_142 -> {
+                R.string.exp_cluster_142_summary
+            }
+
+            FilterSwitch.EXP_CLUSTER_90 -> {
+                R.string.exp_cluster_90_summary
+            }
+
+            FilterSwitch.EXP_CLUSTER_140 -> {
+                R.string.exp_cluster_140_summary
+            }
+
+            FilterSwitch.EXP_CARD_63 -> {
+                R.string.exp_card_63_summary
+            }
+
+            FilterSwitch.EXP_CARD_88 -> {
+                R.string.exp_card_88_summary
+            }
+
+            FilterSwitch.EXP_CARD_133 -> {
+                R.string.exp_card_133_summary
+            }
+
+            FilterSwitch.EXP_CARD_103 -> {
+                R.string.exp_card_103_summary
+            }
+
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
                 R.string.suppress_notification_badge_summary
@@ -191,6 +242,16 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_PRE_REGISTRATION_GAMES -> Icons.Outlined.Event
             FilterSwitch.HIDE_SEARCH_PROMOTIONS -> Icons.AutoMirrored.Outlined.ManageSearch
             FilterSwitch.SORT_SEARCH_RESULTS -> Icons.Outlined.Sort
+            FilterSwitch.EXP_CLUSTER_216 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CLUSTER_106 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CLUSTER_141 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CLUSTER_142 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CLUSTER_90 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CLUSTER_140 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_63 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_88 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_133 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_103 -> Icons.Outlined.Science
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune

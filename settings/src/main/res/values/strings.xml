@@ -190,4 +190,24 @@
     <string name="minimum_ratings_500">500 ratings</string>
     <string name="minimum_ratings_1000">1,000 ratings</string>
     <string name="search_sorting_footnote">Sorting starts with the results on screen and continues as Play Store loads more, so the top of the list can change for a few seconds. Highest rated uses the stars Play Store shows and breaks ties by number of ratings. Apps under the minimum come after the rest, and apps without ratings come last.</string>
+    <string name="exp_cluster_216">Test shelf 216: bite-size dramas</string>
+    <string name="exp_cluster_216_summary">Experimental. Hides the cluster tagged DRAMA_SHORTS (Watch episodes of bite-size dramas)</string>
+    <string name="exp_cluster_106">Test shelf 106: movies &amp; TV picks</string>
+    <string name="exp_cluster_106_summary">Experimental. Hides the media and entertainment engagement shelf (Explore movies &amp; TV picked for you)</string>
+    <string name="exp_cluster_141">Test shelf 141: audio samples</string>
+    <string name="exp_cluster_141_summary">Experimental. Hides audio and audiobook sample shelves (Discover a new audiobook, restful samples)</string>
+    <string name="exp_cluster_142">Test shelf 142: video shorts</string>
+    <string name="exp_cluster_142_summary">Experimental guess. Video shorts shelf, possibly Get inspired with Play shorts</string>
+    <string name="exp_cluster_90">Test shelf 90: short-form video</string>
+    <string name="exp_cluster_90_summary">Experimental guess. Short-form video shelf, possibly Play shorts</string>
+    <string name="exp_cluster_140">Test shelf 140: inline promotion</string>
+    <string name="exp_cluster_140_summary">Experimental guess. Inline promotion shelf, possibly Reconnect with characters</string>
+    <string name="exp_card_63">Test card 63: comic previews</string>
+    <string name="exp_card_63_summary">Experimental. Hides comic preview cards (Preview chapters and comics, webcomics)</string>
+    <string name="exp_card_88">Test card 88: audio sample cards</string>
+    <string name="exp_card_88_summary">Experimental. Hides audio sample cards inside audiobook and sleep sound shelves</string>
+    <string name="exp_card_133">Test card 133: drama series cards</string>
+    <string name="exp_card_133_summary">Experimental. Hides drama shorts series cards</string>
+    <string name="exp_card_103">Test card 103: movie and TV cards</string>
+    <string name="exp_card_103_summary">Experimental. Hides movie and TV engagement cards (YouTube and Prime Video picks)</string>
 </resources>

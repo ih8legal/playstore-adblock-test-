@@ -30,6 +30,8 @@ class FullRemovalPolicy internal constructor(
     private val hideLiveOps: Boolean,
     private val hidePreRegistrationGames: Boolean,
     private val hideSearchPromotions: Boolean,
+    private val experimentalClusters: Set<Int> = emptySet(),
+    private val experimentalCards: Set<Int> = emptySet(),
     internal val embeddedFields: EmbeddedEditorialFields =
         EmbeddedEditorialFields(emptyMap(), emptyMap()),
     private val reportFailure: (Exception) -> Unit = { exception ->
@@ -55,6 +57,7 @@ class FullRemovalPolicy internal constructor(
 
     override fun isRemovable(case: Int): Boolean =
         sponsored.isRemovable(case) ||
+            isExperimental(case) ||
             case == EDITORIAL_PROMOTION_CARD ||
             case == PRE_REGISTRATION_GAMES_CLUSTER ||
             case == SEARCH_PROMOTION_CLUSTER
@@ -64,8 +67,21 @@ class FullRemovalPolicy internal constructor(
             EDITORIAL_PROMOTION_CARD -> "card:editorialPromotion"
             PRE_REGISTRATION_GAMES_CLUSTER -> "cluster:preRegistrationGames"
             SEARCH_PROMOTION_CLUSTER -> "cluster:searchPromotion"
+            in experimentalSentinels(experimentalClusters, EXPERIMENTAL_CLUSTER_BASE) ->
+                "experimental:cluster${EXPERIMENTAL_CLUSTER_BASE - case}"
+            in experimentalSentinels(experimentalCards, EXPERIMENTAL_CARD_BASE) ->
+                "experimental:card${EXPERIMENTAL_CARD_BASE - case}"
             else -> sponsored.caseName(case)
         }
+
+    private fun isExperimental(case: Int): Boolean =
+        case in experimentalSentinels(experimentalClusters, EXPERIMENTAL_CLUSTER_BASE) ||
+            case in experimentalSentinels(experimentalCards, EXPERIMENTAL_CARD_BASE)
+
+    private fun experimentalSentinels(
+        numbers: Set<Int>,
+        base: Int,
+    ): Set<Int> = numbers.mapTo(mutableSetOf()) { base - it }
 
     override fun strippedPresentation(
         presentation: Any,
@@ -182,21 +198,39 @@ class FullRemovalPolicy internal constructor(
     private fun contentCase(presentation: Any): Int? =
         when (presentationKindField.getInt(presentation)) {
             PresentationClassifier.CARD_PRESENTATION -> {
-                if (hideLiveOps) editorialPromotionCase(presentation) else null
+                experimentalCardCase(presentation)
+                    ?: if (hideLiveOps) editorialPromotionCase(presentation) else null
             }
 
             PresentationClassifier.CLUSTER_PRESENTATION -> {
-                if (hidePreRegistrationGames || hideSearchPromotions) {
-                    markedClusterCase(presentation)
-                } else {
-                    null
-                }
+                experimentalClusterCase(presentation)
+                    ?: if (hidePreRegistrationGames || hideSearchPromotions) {
+                        markedClusterCase(presentation)
+                    } else {
+                        null
+                    }
             }
 
             else -> {
                 null
             }
         }
+
+    private fun experimentalCardCase(presentation: Any): Int? {
+        if (experimentalCards.isEmpty()) return null
+        val card = presentationPayloadField.get(presentation)
+        if (card == null || !cardKindField.declaringClass.isInstance(card)) return null
+        val kind = cardKindField.getInt(card)
+        return (EXPERIMENTAL_CARD_BASE - kind).takeIf { kind in experimentalCards }
+    }
+
+    private fun experimentalClusterCase(presentation: Any): Int? {
+        if (experimentalClusters.isEmpty()) return null
+        val cluster = presentationPayloadField.get(presentation)
+        if (cluster == null || !clusterCaseField.declaringClass.isInstance(cluster)) return null
+        val case = clusterCaseField.getInt(cluster)
+        return (EXPERIMENTAL_CLUSTER_BASE - case).takeIf { case in experimentalClusters }
+    }
 
     private fun editorialPromotionCase(presentation: Any): Int? {
         val card = presentationPayloadField.get(presentation)
@@ -239,6 +273,8 @@ class FullRemovalPolicy internal constructor(
         const val EDITORIAL_PROMOTION_CARD = -4
         const val PRE_REGISTRATION_GAMES_CLUSTER = -5
         const val SEARCH_PROMOTION_CLUSTER = -6
+        const val EXPERIMENTAL_CLUSTER_BASE = -1000
+        const val EXPERIMENTAL_CARD_BASE = -2000
         const val LIVE_OPS_CARD_KIND = 32
         const val EMBEDDED_LIVE_OPS_FIELD = 2
         val LIVE_OP_DETAILS_MARKER = "apps/liveOpDetails".toByteArray(Charsets.US_ASCII)
@@ -275,6 +311,10 @@ class FullRemovalPolicy internal constructor(
                 hideLiveOps = settings.isOn(FilterSwitch.HIDE_LIVE_OPS),
                 hidePreRegistrationGames = settings.isOn(FilterSwitch.HIDE_PRE_REGISTRATION_GAMES),
                 hideSearchPromotions = settings.isOn(FilterSwitch.HIDE_SEARCH_PROMOTIONS),
+                experimentalClusters =
+                    settings.enabled.mapNotNullTo(mutableSetOf()) { it.experimentalCluster },
+                experimentalCards =
+                    settings.enabled.mapNotNullTo(mutableSetOf()) { it.experimentalCard },
             )
     }
 }

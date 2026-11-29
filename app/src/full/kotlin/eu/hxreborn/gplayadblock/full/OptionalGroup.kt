@@ -29,6 +29,16 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_LIVE_OPS,
                         FilterSwitch.HIDE_PRE_REGISTRATION_GAMES,
                         FilterSwitch.HIDE_SEARCH_PROMOTIONS,
+                        FilterSwitch.EXP_CLUSTER_216,
+                        FilterSwitch.EXP_CLUSTER_106,
+                        FilterSwitch.EXP_CLUSTER_141,
+                        FilterSwitch.EXP_CLUSTER_142,
+                        FilterSwitch.EXP_CLUSTER_90,
+                        FilterSwitch.EXP_CLUSTER_140,
+                        FilterSwitch.EXP_CARD_63,
+                        FilterSwitch.EXP_CARD_88,
+                        FilterSwitch.EXP_CARD_133,
+                        FilterSwitch.EXP_CARD_103,
                         -> {
                             Unit
                         }
