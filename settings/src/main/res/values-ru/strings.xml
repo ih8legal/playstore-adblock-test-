@@ -208,4 +208,8 @@
     <string name="exp_card_133_summary">Эксперимент. Hides drama shorts series cards</string>
     <string name="exp_card_103">Тест, карточка 103: movie and TV cards</string>
     <string name="exp_card_103_summary">Эксперимент. Hides movie and TV engagement cards (YouTube and Prime Video picks)</string>
+    <string name="exp_cluster_164">Тест, раздел 164: content discovery</string>
+    <string name="exp_cluster_164_summary">Эксперимент. "Where to watch/read" shelves, possibly Webtoons. May also hide sports shelves</string>
+    <string name="exp_card_108">Тест, карточка 108: content discovery cards</string>
+    <string name="exp_card_108_summary">Эксперимент. "Where to watch/read" cards, possibly Webtoons</string>
 </resources>

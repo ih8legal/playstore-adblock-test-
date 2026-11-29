@@ -77,6 +77,8 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.EXP_CARD_88 -> R.string.exp_card_88
             FilterSwitch.EXP_CARD_133 -> R.string.exp_card_133
             FilterSwitch.EXP_CARD_103 -> R.string.exp_card_103
+            FilterSwitch.EXP_CLUSTER_164 -> R.string.exp_cluster_164
+            FilterSwitch.EXP_CARD_108 -> R.string.exp_card_108
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -155,6 +157,14 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.EXP_CARD_103 -> {
                 R.string.exp_card_103_summary
+            }
+
+            FilterSwitch.EXP_CLUSTER_164 -> {
+                R.string.exp_cluster_164_summary
+            }
+
+            FilterSwitch.EXP_CARD_108 -> {
+                R.string.exp_card_108_summary
             }
 
 
@@ -252,6 +262,8 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.EXP_CARD_88 -> Icons.Outlined.Science
             FilterSwitch.EXP_CARD_133 -> Icons.Outlined.Science
             FilterSwitch.EXP_CARD_103 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CLUSTER_164 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_108 -> Icons.Outlined.Science
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune

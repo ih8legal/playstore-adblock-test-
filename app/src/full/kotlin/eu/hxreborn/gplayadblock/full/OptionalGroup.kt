@@ -39,6 +39,8 @@ enum class OptionalGroup(
                         FilterSwitch.EXP_CARD_88,
                         FilterSwitch.EXP_CARD_133,
                         FilterSwitch.EXP_CARD_103,
+                        FilterSwitch.EXP_CLUSTER_164,
+                        FilterSwitch.EXP_CARD_108,
                         -> {
                             Unit
                         }

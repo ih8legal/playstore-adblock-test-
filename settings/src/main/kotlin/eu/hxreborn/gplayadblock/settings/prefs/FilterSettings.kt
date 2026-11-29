@@ -48,6 +48,8 @@ enum class FilterSwitch(
     EXP_CARD_88("exp_card_88", FilterCategory.CONTENT, experimentalCard = 88),
     EXP_CARD_133("exp_card_133", FilterCategory.CONTENT, experimentalCard = 133),
     EXP_CARD_103("exp_card_103", FilterCategory.CONTENT, experimentalCard = 103),
+    EXP_CLUSTER_164("exp_cluster_164", FilterCategory.CONTENT, experimentalCluster = 164),
+    EXP_CARD_108("exp_card_108", FilterCategory.CONTENT, experimentalCard = 108),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),
