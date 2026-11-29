@@ -80,6 +80,28 @@ class PresentationClassifier(
         }
     }
 
+    override fun label(presentation: Any): String =
+        try {
+            val kind = presentationKindField.getInt(presentation)
+            val payload = presentationPayloadField.get(presentation)
+            when {
+                kind == CLUSTER_PRESENTATION &&
+                    clusterCaseField.declaringClass.isInstance(payload) -> {
+                    "cluster${clusterCaseField.getInt(payload)}"
+                }
+
+                kind == CARD_PRESENTATION && cardKindField.declaringClass.isInstance(payload) -> {
+                    "card${cardKindField.getInt(payload)}"
+                }
+
+                else -> {
+                    "kind$kind"
+                }
+            }
+        } catch (_: Exception) {
+            "?"
+        }
+
     // Temporary: readable strings of the whole node, so shelf titles can be found.
     override fun dumpNode(
         index: Int,

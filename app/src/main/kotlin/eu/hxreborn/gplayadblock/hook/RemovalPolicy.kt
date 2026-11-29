@@ -9,7 +9,9 @@ interface RemovalPolicy {
 
     fun orderingContext(parent: Any): Any? = null
 
-    // Temporary discovery hook.
+    // Temporary discovery hooks.
+    fun label(presentation: Any): String = ""
+
     fun dumpNode(
         index: Int,
         node: Any,

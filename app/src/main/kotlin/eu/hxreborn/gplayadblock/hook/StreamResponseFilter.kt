@@ -122,12 +122,16 @@ object StreamResponseFilter {
             val removableCasesById = LinkedHashMap<Any, Int>()
             var decodedCount = 0
             var presentationCount = 0
+            val labels = HashMap<Any, String>()
             for (wrapper in nodeWrappers) {
                 val decoded = decodeNode(wrapper) ?: continue
                 decodedCount++
                 decodedNodes[wrapper] = decoded
                 val presentation = nodePresentationField.get(decoded)
                 classifier.dumpNode(decodedCount, decoded, presentation != null)
+                nodeIdField.get(wrapper)?.let { id ->
+                    labels[id] = "#$decodedCount:" + (presentation?.let(classifier::label) ?: "none")
+                }
                 if (presentation == null) continue
                 presentationCount++
                 classifier.strippedPresentation(presentation, editor)?.let { stripped ->
@@ -142,6 +146,7 @@ object StreamResponseFilter {
                 "DISCOVERY response listSizes=$listSizes nodes=${nodeWrappers.size} " +
                     "decoded=$decodedCount withPresentation=$presentationCount",
             )
+            logTreeForDiscovery(decodedNodes, labels)
             if (removableCasesById.isEmpty() && presentationRewrites.isEmpty()) return null
 
             val decodedRoots = IdentityHashMap<Any, Any>()
@@ -211,6 +216,27 @@ object StreamResponseFilter {
                 .flatMap(List<*>::asSequence)
                 .filter(nodeWrapperClass::isInstance)
                 .count { wrapper -> nodeIdField.get(wrapper) in removableIds }
+
+        // Temporary: shows which node holds which children, to find shelf headers.
+        private fun logTreeForDiscovery(
+            decodedNodes: IdentityHashMap<Any, Any>,
+            labels: Map<Any, String>,
+        ) {
+            try {
+                for ((wrapper, node) in decodedNodes) {
+                    val id = nodeIdField.get(wrapper) ?: continue
+                    val children = nodeChildrenField.get(node) ?: continue
+                    val childIds = childIdsField.get(children) as? List<*> ?: continue
+                    if (childIds.isEmpty()) continue
+                    val names = childIds.joinToString(" ") { labels[it] ?: "ext" }
+                    Logger.info(
+                        "DISCOVERY tree ${labels[id]} paginated=${paginated(children)} -> $names",
+                    )
+                }
+            } catch (exception: Exception) {
+                Logger.info("DISCOVERY tree failed: $exception")
+            }
+        }
 
         private fun parents(
             decodedNodes: IdentityHashMap<Any, Any>,
