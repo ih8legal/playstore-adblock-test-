@@ -49,6 +49,8 @@ class FullRemovalPolicy internal constructor(
         return case
     }
 
+    override val collapsesPaginatedParents: Boolean get() = experimentalCards.isNotEmpty()
+
     override fun label(presentation: Any): String = sponsored.label(presentation)
 
     override fun dumpNode(

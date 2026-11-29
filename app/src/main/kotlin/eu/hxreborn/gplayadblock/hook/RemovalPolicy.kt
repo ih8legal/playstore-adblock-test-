@@ -9,6 +9,9 @@ interface RemovalPolicy {
 
     fun orderingContext(parent: Any): Any? = null
 
+    // Shelves keep a continuation token, so they never collapse once emptied unless this is on.
+    val collapsesPaginatedParents: Boolean get() = false
+
     // Temporary discovery hooks.
     fun label(presentation: Any): String = ""
 
