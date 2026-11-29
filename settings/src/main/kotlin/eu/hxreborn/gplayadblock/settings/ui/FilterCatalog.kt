@@ -79,6 +79,12 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.EXP_CARD_103 -> R.string.exp_card_103
             FilterSwitch.EXP_CLUSTER_164 -> R.string.exp_cluster_164
             FilterSwitch.EXP_CARD_108 -> R.string.exp_card_108
+            FilterSwitch.EXP_CARD_105 -> R.string.exp_card_105
+            FilterSwitch.EXP_CARD_116 -> R.string.exp_card_116
+            FilterSwitch.EXP_TAG_WEBTOON -> R.string.exp_tag_webtoon
+            FilterSwitch.EXP_TAG_MANGA -> R.string.exp_tag_manga
+            FilterSwitch.EXP_TAG_EVENTS -> R.string.exp_tag_events
+            FilterSwitch.EXP_TAG_DEALS -> R.string.exp_tag_deals
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -165,6 +171,30 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.EXP_CARD_108 -> {
                 R.string.exp_card_108_summary
+            }
+
+            FilterSwitch.EXP_CARD_105 -> {
+                R.string.exp_card_105_summary
+            }
+
+            FilterSwitch.EXP_CARD_116 -> {
+                R.string.exp_card_116_summary
+            }
+
+            FilterSwitch.EXP_TAG_WEBTOON -> {
+                R.string.exp_tag_webtoon_summary
+            }
+
+            FilterSwitch.EXP_TAG_MANGA -> {
+                R.string.exp_tag_manga_summary
+            }
+
+            FilterSwitch.EXP_TAG_EVENTS -> {
+                R.string.exp_tag_events_summary
+            }
+
+            FilterSwitch.EXP_TAG_DEALS -> {
+                R.string.exp_tag_deals_summary
             }
 
 
@@ -264,6 +294,12 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.EXP_CARD_103 -> Icons.Outlined.Science
             FilterSwitch.EXP_CLUSTER_164 -> Icons.Outlined.Science
             FilterSwitch.EXP_CARD_108 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_105 -> Icons.Outlined.Science
+            FilterSwitch.EXP_CARD_116 -> Icons.Outlined.Science
+            FilterSwitch.EXP_TAG_WEBTOON -> Icons.Outlined.Science
+            FilterSwitch.EXP_TAG_MANGA -> Icons.Outlined.Science
+            FilterSwitch.EXP_TAG_EVENTS -> Icons.Outlined.Science
+            FilterSwitch.EXP_TAG_DEALS -> Icons.Outlined.Science
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune

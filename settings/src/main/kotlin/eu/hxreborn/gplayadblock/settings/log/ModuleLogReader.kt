@@ -20,6 +20,7 @@ class ModuleLogReader(
         ProcessBuilder("su", "-c", script).redirectErrorStream(true).start()
     },
     private val timeoutSeconds: Long = TIMEOUT_SECONDS,
+    private val store: java.io.File? = null,
 ) {
     suspend fun read(): LogRead =
         runInterruptible(Dispatchers.IO) {
@@ -37,17 +38,33 @@ class ModuleLogReader(
                     return@runInterruptible LogRead.Denied
                 }
                 if (SHELL_STARTED !in output) return@runInterruptible LogRead.Denied
-                LogRead.Lines(
-                    output
-                        .filter { MODULE_LOG_TAG in it && it != SHELL_STARTED }
-                        .distinct(),
-                )
+                val fresh = output.filter { MODULE_LOG_TAG in it && it != SHELL_STARTED }
+                LogRead.Lines(mergeWithStore(fresh))
             } finally {
                 process.destroyForcibly()
             }
         }
 
+    // The source files get wiped (Play Store housekeeping, log rotation), so every successful read
+    // is merged into a copy kept in this app's own storage and history survives.
+    private fun mergeWithStore(fresh: List<String>): List<String> {
+        val file = store ?: return fresh.distinct()
+        return try {
+            val old = if (file.exists()) file.readLines() else emptyList()
+            val merged =
+                LinkedHashSet<String>(old).apply { addAll(fresh) }.toList().takeLast(MAX_LINES)
+            if (merged.size != old.size || merged.lastOrNull() != old.lastOrNull()) {
+                file.writeText(merged.joinToString("\n", postfix = "\n"))
+            }
+            merged
+        } catch (exception: IOException) {
+            Log.w(TAG, "log store failed", exception)
+            fresh.distinct()
+        }
+    }
+
     companion object {
+        private const val MAX_LINES = 40_000
         private const val TAG = "GPlayAdblock"
         private const val SHELL_STARTED = "GPLAY_ADBLOCK_LOG_SHELL_STARTED"
         private const val TIMEOUT_SECONDS = 20L

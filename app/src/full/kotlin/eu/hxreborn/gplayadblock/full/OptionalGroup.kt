@@ -41,6 +41,12 @@ enum class OptionalGroup(
                         FilterSwitch.EXP_CARD_103,
                         FilterSwitch.EXP_CLUSTER_164,
                         FilterSwitch.EXP_CARD_108,
+                        FilterSwitch.EXP_CARD_105,
+                        FilterSwitch.EXP_CARD_116,
+                        FilterSwitch.EXP_TAG_WEBTOON,
+                        FilterSwitch.EXP_TAG_MANGA,
+                        FilterSwitch.EXP_TAG_EVENTS,
+                        FilterSwitch.EXP_TAG_DEALS,
                         -> {
                             Unit
                         }

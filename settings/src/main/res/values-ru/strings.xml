@@ -212,4 +212,16 @@
     <string name="exp_cluster_164_summary">Эксперимент. "Where to watch/read" shelves, possibly Webtoons. May also hide sports shelves</string>
     <string name="exp_card_108">Тест, карточка 108: content discovery cards</string>
     <string name="exp_card_108_summary">Эксперимент. "Where to watch/read" cards, possibly Webtoons</string>
+    <string name="exp_card_105">Тест card 105: webcomic preview cards</string>
+    <string name="exp_card_105_summary">Эксперимент. Hides the Webtoons preview cards (comicshub images)</string>
+    <string name="exp_card_116">Тест card 116: shop deal card</string>
+    <string name="exp_card_116_summary">Эксперимент. Hides the Google Store deal card in Deals for you</string>
+    <string name="exp_tag_webtoon">Тест tag: Webtoons shelf</string>
+    <string name="exp_tag_webtoon_summary">Эксперимент. Hides shelves tagged COMIC_PRE_READ_WEBTOON (Uncover your next webcomics series)</string>
+    <string name="exp_tag_manga">Тест tag: manga sneak peek shelf</string>
+    <string name="exp_tag_manga_summary">Эксперимент. Hides shelves tagged COMIC_PRE_READ_MANGA (Get a sneak peek)</string>
+    <string name="exp_tag_events">Тест tag: Events happening now</string>
+    <string name="exp_tag_events_summary">Эксперимент. Hides mid-stream live ops shelves (Events happening now / Events you might like)</string>
+    <string name="exp_tag_deals">Тест tag: Deals for you</string>
+    <string name="exp_tag_deals_summary">Эксперимент. Hides the hardware shop shelf (Deals for you)</string>
 </resources>

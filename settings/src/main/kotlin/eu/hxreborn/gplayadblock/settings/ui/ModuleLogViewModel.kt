@@ -1,6 +1,7 @@
 package eu.hxreborn.gplayadblock.settings.ui
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import eu.hxreborn.gplayadblock.settings.log.LogRead
 import eu.hxreborn.gplayadblock.settings.log.ModuleLogReader
@@ -11,9 +12,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.File
 
-class ModuleLogViewModel : ViewModel() {
-    private val reader = ModuleLogReader()
+class ModuleLogViewModel(
+    application: Application,
+) : AndroidViewModel(application) {
+    private val reader =
+        ModuleLogReader(store = File(application.filesDir, "module-log-history.txt"))
     private val _state = MutableStateFlow(ModuleLogState())
     val state: StateFlow<ModuleLogState> = _state.asStateFlow()
     private var job: Job? = null
