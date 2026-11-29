@@ -20,6 +20,12 @@ jobs:
           java-version: 21
           cache: gradle
 
+      # Fixed throwaway debug key so every build installs over the previous one.
+      - name: Use the fixed debug keystore
+        run: |
+          mkdir -p ~/.android
+          cp .github/debug.keystore ~/.android/debug.keystore
+
       - name: Build the Full debug APK
         run: ./gradlew :app:assembleFullDebug
 
