@@ -27,7 +27,7 @@ jobs:
           cp .github/debug.keystore ~/.android/debug.keystore
 
       - name: Build the Full debug APK
-        run: ./gradlew :app:assembleFullDebug
+        run: ./gradlew :app:assembleFullDebug -Pversion.name=debug-${{ github.run_number }}-${GITHUB_SHA::7}
 
       - uses: actions/upload-artifact@v4
         with:

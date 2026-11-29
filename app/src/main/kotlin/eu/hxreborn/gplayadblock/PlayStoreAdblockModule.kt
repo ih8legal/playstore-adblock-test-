@@ -31,7 +31,7 @@ class PlayStoreAdblockModule : XposedModule() {
         module = this
         processName = param.processName
         if (processName != TARGET_PACKAGE) return
-        Logger.info("loaded in $processName")
+        Logger.info("loaded in $processName build=${BuildConfig.VERSION_NAME}")
     }
 
     @SuppressLint("DiscouragedPrivateApi")
