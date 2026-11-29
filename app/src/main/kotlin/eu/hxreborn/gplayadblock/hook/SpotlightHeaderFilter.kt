@@ -41,6 +41,7 @@ object SpotlightHeaderFilter {
 
         fun intercept(chain: XposedInterface.Chain): Any? {
             val tab = chain.proceed() ?: return null
+            logTabForDiscovery(tab)
             lastRewrite?.takeIf { rewrite -> rewrite.original === tab }?.let { rewrite ->
                 return rewrite.result
             }
@@ -53,6 +54,50 @@ object SpotlightHeaderFilter {
                 }
             lastRewrite = TabRewrite(tab, result)
             return result
+        }
+
+        // Temporary: shows which top-level fields of the Apps home tab carry the shelves.
+        private fun logTabForDiscovery(tab: Any) {
+            try {
+                val bytes = toByteArrayMethod.invoke(tab) as ByteArray
+                val fields = StringBuilder()
+                var index = 0
+                while (index < bytes.size) {
+                    val tag = ProtoWire.readVarint(bytes, index) ?: break
+                    val end = ProtoWire.fieldEnd(bytes, tag) ?: break
+                    val number = ProtoWire.fieldNumber(tag)
+                    val type = ProtoWire.wireType(tag)
+                    fields.append("#$number/w$type/${end - index}B")
+                    if (type == ProtoWire.LENGTH_DELIMITED) {
+                        val length = ProtoWire.readVarint(bytes, tag.nextIndex)
+                        if (length != null) {
+                            val text = readable(bytes.copyOfRange(length.nextIndex, end))
+                            if (text.isNotEmpty()) fields.append("<$text>")
+                        }
+                    }
+                    fields.append(' ')
+                    index = end
+                }
+                Logger.info("DISCOVERY tab bytes=${bytes.size} fields=$fields")
+            } catch (exception: Exception) {
+                Logger.info("DISCOVERY tab failed: $exception")
+            }
+        }
+
+        private fun readable(bytes: ByteArray): String {
+            val runs = mutableListOf<String>()
+            val current = StringBuilder()
+            for (byte in bytes) {
+                val code = byte.toInt() and 0xFF
+                if (code in 0x20..0x7E) {
+                    current.append(code.toChar())
+                } else {
+                    if (current.length >= MIN_RUN) runs += current.toString()
+                    current.setLength(0)
+                }
+            }
+            if (current.length >= MIN_RUN) runs += current.toString()
+            return runs.joinToString("|").take(MAX_TEXT)
         }
 
         private fun withoutHeader(tab: Any): Any {
@@ -68,6 +113,8 @@ object SpotlightHeaderFilter {
         val result: Any,
     )
 
+    private const val MIN_RUN = 5
+    private const val MAX_TEXT = 400
     private const val INLINE_HEADER_FIELD = 12
     private const val HEADER_REQUEST_FIELD = 15
     private val HEADER_FIELDS = setOf(INLINE_HEADER_FIELD, HEADER_REQUEST_FIELD)
