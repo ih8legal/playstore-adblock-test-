@@ -160,6 +160,12 @@ object StreamResponseFilter {
                 }
 
             val removableIds = RemovableNodes.select(removableCasesById.keys, parents(decodedNodes))
+            Logger.info(
+                "DISCOVERY rewrite removable=${removableCasesById.keys.map { labels[it] }} " +
+                    "collapsed=${(removableIds - removableCasesById.keys).map { labels[it] }} " +
+                    "survivors=${labels.filterKeys { it !in removableIds }.values.toList()} " +
+                    "roots=${decodedRoots.size}",
+            )
             val replacement =
                 editor.copy(response) { mutableResponse ->
                     for ((field, originalList) in lists) {
