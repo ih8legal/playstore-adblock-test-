@@ -253,6 +253,7 @@ private fun SettingsNavigation(
                         ModuleLogScreen(
                             state = logState,
                             onRefresh = logViewModel::refresh,
+                            onClear = logViewModel::clear,
                             onBack = { popIfTop(Destination.ModuleLog) },
                         )
                     }

@@ -45,6 +45,24 @@ class ModuleLogReader(
             }
         }
 
+    /** Empties the saved history and every source the reader merges from. */
+    suspend fun clear() =
+        runInterruptible(Dispatchers.IO) {
+            try {
+                store?.delete()
+            } catch (exception: SecurityException) {
+                Log.w(TAG, "clearing the log store failed", exception)
+            }
+            try {
+                val process = startProcess(CLEAR_SCRIPT)
+                process.inputStream.bufferedReader().readLines()
+                process.waitFor(timeoutSeconds, TimeUnit.SECONDS)
+                process.destroyForcibly()
+            } catch (exception: IOException) {
+                Log.w(TAG, "clearing the module log failed", exception)
+            }
+        }
+
     // The source files get wiped (Play Store housekeeping, log rotation), so every successful read
     // is merged into a copy kept in this app's own storage and history survives.
     private fun mergeWithStore(fresh: List<String>): List<String> {
@@ -64,6 +82,13 @@ class ModuleLogReader(
     }
 
     companion object {
+        // Truncate in place so the writers keep their file handles and permissions.
+        private const val CLEAR_SCRIPT =
+            "for f in /data/adb/*/log/modules_*.log " +
+                "/data/data/com.android.vending/files/gplayadblock-discovery.log; do " +
+                ": > \"\$f\" 2>/dev/null; done; " +
+                "rm -f /data/data/com.android.vending/files/gplayadblock-discovery.log.1; " +
+                "logcat -c 2>/dev/null"
         private const val MAX_LINES = 40_000
         private const val TAG = "GPlayAdblock"
         private const val SHELL_STARTED = "GPLAY_ADBLOCK_LOG_SHELL_STARTED"

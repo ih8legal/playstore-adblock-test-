@@ -23,6 +23,14 @@ class ModuleLogViewModel(
     val state: StateFlow<ModuleLogState> = _state.asStateFlow()
     private var job: Job? = null
 
+    fun clear() {
+        viewModelScope.launch {
+            job?.join()
+            reader.clear()
+            _state.value = ModuleLogState(loading = false)
+        }
+    }
+
     fun refresh() {
         if (job?.isActive == true) return
         job =

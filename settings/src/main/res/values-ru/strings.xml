@@ -81,6 +81,7 @@
     <string name="log_wrap">Переносить длинные строки</string>
     <string name="log_copy">Копировать</string>
     <string name="log_refresh">Обновить</string>
+    <string name="log_clear">Очистить журнал</string>
     <string name="log_filter_level">Фильтр по уровню</string>
     <string name="log_filter_all">Все</string>
     <string name="log_filter_warnings">Предупреждения</string>

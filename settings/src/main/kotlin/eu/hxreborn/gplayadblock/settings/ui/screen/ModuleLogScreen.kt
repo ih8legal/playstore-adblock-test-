@@ -29,6 +29,7 @@ import androidx.compose.material.icons.automirrored.outlined.WrapText
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
@@ -106,6 +107,7 @@ private fun rank(level: Char): Int = LEVEL_ORDER.indexOf(level).coerceAtLeast(0)
 fun ModuleLogScreen(
     state: ModuleLogState,
     onRefresh: () -> Unit,
+    onClear: () -> Unit,
     onBack: () -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -156,6 +158,12 @@ fun ModuleLogScreen(
             }
             IconButton(onClick = onRefresh, shapes = IconButtonDefaults.shapes()) {
                 Icon(Icons.Outlined.Refresh, contentDescription = refreshLabel)
+            }
+            IconButton(onClick = onClear, shapes = IconButtonDefaults.shapes()) {
+                Icon(
+                    Icons.Outlined.DeleteSweep,
+                    contentDescription = stringResource(R.string.log_clear),
+                )
             }
         },
     ) { contentPadding ->

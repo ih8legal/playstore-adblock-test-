@@ -33,6 +33,7 @@
     <string name="log_wrap">Wrap long lines</string>
     <string name="log_copy">Copy</string>
     <string name="log_refresh">Refresh</string>
+    <string name="log_clear">Clear log</string>
     <string name="log_filter_level">Filter by level</string>
     <string name="log_filter_all">All</string>
     <string name="log_filter_warnings">Warnings</string>
