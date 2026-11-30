@@ -307,8 +307,12 @@ class FullRemovalPolicy internal constructor(
             classLoader: ClassLoader,
             targets: ResolvedTargets.Resolved,
             settings: FilterSettings,
-        ): FullRemovalPolicy =
-            FullRemovalPolicy(
+        ): FullRemovalPolicy {
+            val clusters = settings.enabled.mapNotNull { it.experimentalCluster }
+            val cards = settings.enabled.mapNotNull { it.experimentalCard }
+            val tags = settings.enabled.mapNotNull { it.experimentalTag }
+            Logger.info("content filters clusters=$clusters cards=$cards tags=$tags")
+            return FullRemovalPolicy(
                 sponsored = sponsored,
                 presentationKindField = targets.presentationKindField.resolve(classLoader),
                 presentationPayloadField = targets.presentationPayloadField.resolve(classLoader),
@@ -340,5 +344,6 @@ class FullRemovalPolicy internal constructor(
                         it.experimentalTag?.toByteArray(Charsets.US_ASCII)
                     },
             )
+        }
     }
 }

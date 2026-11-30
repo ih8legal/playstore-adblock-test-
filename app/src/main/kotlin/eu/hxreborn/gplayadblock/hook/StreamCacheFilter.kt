@@ -207,6 +207,19 @@ object StreamCacheFilter {
                 return null
             }
 
+            Logger.info(
+                "DISCOVERY cache rewrite removable=${removableKeys.size} " +
+                    "cases=${removableCasesByKey.values.map(classifier::caseName)
+                        .groupingBy { it }.eachCount()} " +
+                    "rootChildren=${rootList.size}->${filteredRootChildren.size} " +
+                    "nodes=${nodeMap.size} rootHasContinuation=${rootRecord.hasContinuation}",
+            )
+            if (rootList.isNotEmpty() && filteredRootChildren.isEmpty()) {
+                // An empty first page makes the Apps tab show "No results found" instead of
+                // fetching more, so leave this page untouched.
+                Logger.info("DISCOVERY cache rewrite skipped: every root child was removable")
+                return null
+            }
             Logger.debug {
                 "cache removal removable=${removableKeys.size} " +
                     "strippedPresentations=${presentationRewrites.size} " +
