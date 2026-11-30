@@ -50,6 +50,11 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(216),
     ),
+    HIDE_MOVIES_AND_TV(
+        "hide_movies_and_tv",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.Cluster(106),
+    ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),
