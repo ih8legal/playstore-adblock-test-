@@ -159,7 +159,24 @@ object StreamResponseFilter {
                     decodeRoot(wrapper)?.let { decoded -> decodedRoots[wrapper] = decoded }
                 }
 
-            val removableIds = RemovableNodes.select(removableCasesById.keys, parents(decodedNodes))
+            val parentMap = parents(decodedNodes)
+            var removableIds = RemovableNodes.select(removableCasesById.keys, parentMap)
+            if (labels.isNotEmpty() && removableIds.containsAll(labels.keys)) {
+                // A page with nothing left makes the Apps tab say "No results found" and never
+                // load more, so one shelf the person filtered stays.
+                val keep =
+                    removableCasesById.entries
+                        .firstOrNull { classifier.isUserFilter(it.value) }
+                        ?.key
+                if (keep != null) {
+                    Logger.info("DISCOVERY page would be empty, keeping ${labels[keep]}")
+                    removableIds =
+                        RemovableNodes.select(
+                            RemovableNodes.without(removableCasesById.keys, keep, parentMap),
+                            parentMap,
+                        )
+                }
+            }
             Logger.info(
                 "DISCOVERY rewrite removable=${removableCasesById.keys.map { labels[it] }} " +
                     "collapsed=${(removableIds - removableCasesById.keys).map { labels[it] }} " +

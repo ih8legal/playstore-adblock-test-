@@ -69,6 +69,13 @@ class FullRemovalPolicy internal constructor(
             case == PRE_REGISTRATION_GAMES_CLUSTER ||
             case == SEARCH_PROMOTION_CLUSTER
 
+    override fun isUserFilter(case: Int): Boolean =
+        isExperimental(case) ||
+            case == EXPERIMENTAL_TAG_CASE ||
+            case == EDITORIAL_PROMOTION_CARD ||
+            case == PRE_REGISTRATION_GAMES_CLUSTER ||
+            case == SEARCH_PROMOTION_CLUSTER
+
     override fun caseName(case: Int): String =
         when (case) {
             EXPERIMENTAL_TAG_CASE -> "experimental:tag"

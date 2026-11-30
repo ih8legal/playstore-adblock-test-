@@ -162,16 +162,32 @@ object StreamCacheFilter {
             if (removableCasesByKey.isEmpty() && presentationRewrites.isEmpty()) return null
 
             val rootRecord = record(root, keyFor)
-            val removableKeys =
-                RemovableNodes.select(
-                    removableCasesByKey.keys,
-                    records.mapValues { (_, record) ->
-                        RemovableNodes.Parent(
-                            record.childKeys,
-                            record.hasContinuation && !classifier.collapsesPaginatedParents,
+            val parentMap =
+                records.mapValues { (_, record) ->
+                    RemovableNodes.Parent(
+                        record.childKeys,
+                        record.hasContinuation && !classifier.collapsesPaginatedParents,
+                    )
+                }
+            var removableKeys = RemovableNodes.select(removableCasesByKey.keys, parentMap)
+            if (rootList.isNotEmpty() &&
+                rootList.all { child -> child != null && keyFor(child) in removableKeys }
+            ) {
+                // An empty first page makes the Apps tab show "No results found" instead of
+                // fetching more, so one shelf the person filtered stays.
+                val keep =
+                    removableCasesByKey.entries
+                        .firstOrNull { classifier.isUserFilter(it.value) }
+                        ?.key
+                if (keep != null) {
+                    Logger.info("DISCOVERY cache page would be empty, keeping $keep")
+                    removableKeys =
+                        RemovableNodes.select(
+                            RemovableNodes.without(removableCasesByKey.keys, keep, parentMap),
+                            parentMap,
                         )
-                    },
-                )
+                }
+            }
 
             val filteredRootChildren =
                 rootList.filterNot { child ->
@@ -214,12 +230,6 @@ object StreamCacheFilter {
                     "rootChildren=${rootList.size}->${filteredRootChildren.size} " +
                     "nodes=${nodeMap.size} rootHasContinuation=${rootRecord.hasContinuation}",
             )
-            if (rootList.isNotEmpty() && filteredRootChildren.isEmpty()) {
-                // An empty first page makes the Apps tab show "No results found" instead of
-                // fetching more, so leave this page untouched.
-                Logger.info("DISCOVERY cache rewrite skipped: every root child was removable")
-                return null
-            }
             Logger.debug {
                 "cache removal removable=${removableKeys.size} " +
                     "strippedPresentations=${presentationRewrites.size} " +
