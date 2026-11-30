@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.RateReview
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SportsBasketball
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Tune
@@ -69,6 +70,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_SEARCH_PROMOTIONS -> R.string.hide_search_promotions
             FilterSwitch.SORT_SEARCH_RESULTS -> R.string.sort_search_results
             FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> R.string.hide_shorts_and_dramas
+            FilterSwitch.HIDE_SPORTS_SHELVES -> R.string.hide_sports_shelves
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -111,6 +113,10 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> {
                 R.string.hide_shorts_and_dramas_summary
+            }
+
+            FilterSwitch.HIDE_SPORTS_SHELVES -> {
+                R.string.hide_sports_shelves_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -198,6 +204,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_SEARCH_PROMOTIONS -> Icons.AutoMirrored.Outlined.ManageSearch
             FilterSwitch.SORT_SEARCH_RESULTS -> Icons.AutoMirrored.Outlined.Sort
             FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> Icons.Outlined.VideoLibrary
+            FilterSwitch.HIDE_SPORTS_SHELVES -> Icons.Outlined.SportsBasketball
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
