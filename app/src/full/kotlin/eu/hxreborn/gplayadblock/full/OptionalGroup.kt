@@ -38,6 +38,7 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_DEALS,
                         FilterSwitch.HIDE_EVENTS,
                         FilterSwitch.HIDE_CONTENT_FROM_APPS,
+                        FilterSwitch.DEBUG_NO_KEEP_SHELF,
                         -> {
                             Unit
                         }

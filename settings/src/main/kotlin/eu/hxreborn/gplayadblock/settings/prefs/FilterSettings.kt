@@ -68,6 +68,7 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         experimentalCluster = 145,
     ),
+    DEBUG_NO_KEEP_SHELF("debug_no_keep_shelf", FilterCategory.CONTENT),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),

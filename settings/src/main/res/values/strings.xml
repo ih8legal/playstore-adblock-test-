@@ -209,4 +209,6 @@
     <string name="hide_events_summary">Removes the Events happening now and Events you might like shelves</string>
     <string name="hide_content_from_apps">Hide content from your apps</string>
     <string name="hide_content_from_apps_summary">Removes the Content from your apps and Collections shelves</string>
+    <string name="debug_no_keep_shelf">Debug: disable empty-page workaround</string>
+    <string name="debug_no_keep_shelf_summary">Temporary. Stops keeping one filtered shelf when a page would be empty</string>
 </resources>

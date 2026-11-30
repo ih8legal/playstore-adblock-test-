@@ -161,7 +161,8 @@ object StreamResponseFilter {
 
             val parentMap = parents(decodedNodes)
             var removableIds = RemovableNodes.select(removableCasesById.keys, parentMap)
-            if (labels.isNotEmpty() && removableIds.containsAll(labels.keys)) {
+            val pageWouldBeEmpty = labels.isNotEmpty() && removableIds.containsAll(labels.keys)
+            if (classifier.keepsOneShelf && pageWouldBeEmpty) {
                 // A page with nothing left makes the Apps tab say "No results found" and never
                 // load more, so one shelf the person filtered stays.
                 val keep =

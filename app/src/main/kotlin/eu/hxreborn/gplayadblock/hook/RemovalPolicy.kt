@@ -10,6 +10,9 @@ interface RemovalPolicy {
     // Cases that come from the person's own filter switches, as opposed to ads.
     fun isUserFilter(case: Int): Boolean = false
 
+    // Debug switch: when false the empty-page workaround is skipped.
+    val keepsOneShelf: Boolean get() = true
+
     fun orderingContext(parent: Any): Any? = null
 
     // Shelves keep a continuation token, so they never collapse once emptied unless this is on.

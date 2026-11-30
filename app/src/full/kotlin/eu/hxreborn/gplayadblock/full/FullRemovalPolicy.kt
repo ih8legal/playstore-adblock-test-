@@ -33,6 +33,7 @@ class FullRemovalPolicy internal constructor(
     private val experimentalClusters: Set<Int> = emptySet(),
     private val experimentalCards: Set<Int> = emptySet(),
     private val experimentalTags: List<ByteArray> = emptyList(),
+    private val keepWorkaround: Boolean = true,
     internal val embeddedFields: EmbeddedEditorialFields =
         EmbeddedEditorialFields(emptyMap(), emptyMap()),
     private val reportFailure: (Exception) -> Unit = { exception ->
@@ -68,6 +69,8 @@ class FullRemovalPolicy internal constructor(
             case == EDITORIAL_PROMOTION_CARD ||
             case == PRE_REGISTRATION_GAMES_CLUSTER ||
             case == SEARCH_PROMOTION_CLUSTER
+
+    override val keepsOneShelf: Boolean get() = keepWorkaround
 
     override fun isUserFilter(case: Int): Boolean =
         isExperimental(case) ||
@@ -346,6 +349,7 @@ class FullRemovalPolicy internal constructor(
                     settings.enabled.mapNotNullTo(mutableSetOf()) { it.experimentalCluster },
                 experimentalCards =
                     settings.enabled.mapNotNullTo(mutableSetOf()) { it.experimentalCard },
+                keepWorkaround = !settings.isOn(FilterSwitch.DEBUG_NO_KEEP_SHELF),
                 experimentalTags =
                     settings.enabled.mapNotNull {
                         it.experimentalTag?.toByteArray(Charsets.US_ASCII)

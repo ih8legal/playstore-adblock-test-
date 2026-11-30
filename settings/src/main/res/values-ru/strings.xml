@@ -207,4 +207,6 @@
     <string name="hide_events_summary">Убирает разделы «События прямо сейчас» и «События, которые могут вам понравиться»</string>
     <string name="hide_content_from_apps">Скрывать контент из ваших приложений</string>
     <string name="hide_content_from_apps_summary">Убирает разделы «Контент из ваших приложений» и «Коллекции»</string>
+    <string name="debug_no_keep_shelf">Отладка: отключить обход пустой страницы</string>
+    <string name="debug_no_keep_shelf_summary">Временно. Не оставляет один скрытый раздел, когда страница была бы пустой</string>
 </resources>

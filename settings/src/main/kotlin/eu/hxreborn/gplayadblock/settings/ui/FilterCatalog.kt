@@ -84,6 +84,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_DEALS -> R.string.hide_deals
             FilterSwitch.HIDE_EVENTS -> R.string.hide_events
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> R.string.hide_content_from_apps
+            FilterSwitch.DEBUG_NO_KEEP_SHELF -> R.string.debug_no_keep_shelf
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -158,6 +159,10 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> {
                 R.string.hide_content_from_apps_summary
+            }
+
+            FilterSwitch.DEBUG_NO_KEEP_SHELF -> {
+                R.string.debug_no_keep_shelf_summary
             }
 
 
@@ -254,6 +259,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_DEALS -> Icons.Outlined.LocalOffer
             FilterSwitch.HIDE_EVENTS -> Icons.Outlined.Event
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> Icons.Outlined.Widgets
+            FilterSwitch.DEBUG_NO_KEEP_SHELF -> Icons.Outlined.Science
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
