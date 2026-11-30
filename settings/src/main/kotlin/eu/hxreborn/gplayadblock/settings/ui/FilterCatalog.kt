@@ -6,7 +6,9 @@ import androidx.compose.material.icons.automirrored.outlined.ManageSearch
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Apps
+import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Brush
 import androidx.compose.material.icons.outlined.CallToAction
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CircleNotifications
@@ -14,20 +16,25 @@ import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Loyalty
+import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.RateReview
-import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Sort
+import androidx.compose.material.icons.outlined.SportsBasketball
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.UpdateDisabled
+import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.outlined.ViewAgenda
 import androidx.compose.material.icons.outlined.VolunteerActivism
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.ui.graphics.vector.ImageVector
 import eu.hxreborn.gplayadblock.settings.R
 import eu.hxreborn.gplayadblock.settings.prefs.FilterCategory
@@ -67,24 +74,15 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_PRE_REGISTRATION_GAMES -> R.string.hide_pre_registration_games
             FilterSwitch.HIDE_SEARCH_PROMOTIONS -> R.string.hide_search_promotions
             FilterSwitch.SORT_SEARCH_RESULTS -> R.string.sort_search_results
-            FilterSwitch.EXP_CLUSTER_216 -> R.string.exp_cluster_216
-            FilterSwitch.EXP_CLUSTER_106 -> R.string.exp_cluster_106
-            FilterSwitch.EXP_CLUSTER_141 -> R.string.exp_cluster_141
-            FilterSwitch.EXP_CLUSTER_142 -> R.string.exp_cluster_142
-            FilterSwitch.EXP_CLUSTER_90 -> R.string.exp_cluster_90
-            FilterSwitch.EXP_CLUSTER_140 -> R.string.exp_cluster_140
-            FilterSwitch.EXP_CARD_63 -> R.string.exp_card_63
-            FilterSwitch.EXP_CARD_88 -> R.string.exp_card_88
-            FilterSwitch.EXP_CARD_133 -> R.string.exp_card_133
-            FilterSwitch.EXP_CARD_103 -> R.string.exp_card_103
-            FilterSwitch.EXP_CLUSTER_164 -> R.string.exp_cluster_164
-            FilterSwitch.EXP_CARD_108 -> R.string.exp_card_108
-            FilterSwitch.EXP_CARD_105 -> R.string.exp_card_105
-            FilterSwitch.EXP_CARD_116 -> R.string.exp_card_116
-            FilterSwitch.EXP_TAG_WEBTOON -> R.string.exp_tag_webtoon
-            FilterSwitch.EXP_TAG_MANGA -> R.string.exp_tag_manga
-            FilterSwitch.EXP_TAG_EVENTS -> R.string.exp_tag_events
-            FilterSwitch.EXP_TAG_DEALS -> R.string.exp_tag_deals
+            FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> R.string.hide_shorts_and_dramas
+            FilterSwitch.HIDE_MOVIES_AND_TV -> R.string.hide_movies_and_tv
+            FilterSwitch.HIDE_AUDIOBOOK_PICKS -> R.string.hide_audiobook_picks
+            FilterSwitch.HIDE_SPORTS_SHELVES -> R.string.hide_sports_shelves
+            FilterSwitch.HIDE_MANGA_PREVIEWS -> R.string.hide_manga_previews
+            FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> R.string.hide_webcomic_previews
+            FilterSwitch.HIDE_DEALS -> R.string.hide_deals
+            FilterSwitch.HIDE_EVENTS -> R.string.hide_events
+            FilterSwitch.HIDE_CONTENT_FROM_APPS -> R.string.hide_content_from_apps
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -125,76 +123,40 @@ internal val FilterSwitch.summaryRes: Int
                 R.string.sort_search_results_summary
             }
 
-            FilterSwitch.EXP_CLUSTER_216 -> {
-                R.string.exp_cluster_216_summary
+            FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> {
+                R.string.hide_shorts_and_dramas_summary
             }
 
-            FilterSwitch.EXP_CLUSTER_106 -> {
-                R.string.exp_cluster_106_summary
+            FilterSwitch.HIDE_MOVIES_AND_TV -> {
+                R.string.hide_movies_and_tv_summary
             }
 
-            FilterSwitch.EXP_CLUSTER_141 -> {
-                R.string.exp_cluster_141_summary
+            FilterSwitch.HIDE_AUDIOBOOK_PICKS -> {
+                R.string.hide_audiobook_picks_summary
             }
 
-            FilterSwitch.EXP_CLUSTER_142 -> {
-                R.string.exp_cluster_142_summary
+            FilterSwitch.HIDE_SPORTS_SHELVES -> {
+                R.string.hide_sports_shelves_summary
             }
 
-            FilterSwitch.EXP_CLUSTER_90 -> {
-                R.string.exp_cluster_90_summary
+            FilterSwitch.HIDE_MANGA_PREVIEWS -> {
+                R.string.hide_manga_previews_summary
             }
 
-            FilterSwitch.EXP_CLUSTER_140 -> {
-                R.string.exp_cluster_140_summary
+            FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> {
+                R.string.hide_webcomic_previews_summary
             }
 
-            FilterSwitch.EXP_CARD_63 -> {
-                R.string.exp_card_63_summary
+            FilterSwitch.HIDE_DEALS -> {
+                R.string.hide_deals_summary
             }
 
-            FilterSwitch.EXP_CARD_88 -> {
-                R.string.exp_card_88_summary
+            FilterSwitch.HIDE_EVENTS -> {
+                R.string.hide_events_summary
             }
 
-            FilterSwitch.EXP_CARD_133 -> {
-                R.string.exp_card_133_summary
-            }
-
-            FilterSwitch.EXP_CARD_103 -> {
-                R.string.exp_card_103_summary
-            }
-
-            FilterSwitch.EXP_CLUSTER_164 -> {
-                R.string.exp_cluster_164_summary
-            }
-
-            FilterSwitch.EXP_CARD_108 -> {
-                R.string.exp_card_108_summary
-            }
-
-            FilterSwitch.EXP_CARD_105 -> {
-                R.string.exp_card_105_summary
-            }
-
-            FilterSwitch.EXP_CARD_116 -> {
-                R.string.exp_card_116_summary
-            }
-
-            FilterSwitch.EXP_TAG_WEBTOON -> {
-                R.string.exp_tag_webtoon_summary
-            }
-
-            FilterSwitch.EXP_TAG_MANGA -> {
-                R.string.exp_tag_manga_summary
-            }
-
-            FilterSwitch.EXP_TAG_EVENTS -> {
-                R.string.exp_tag_events_summary
-            }
-
-            FilterSwitch.EXP_TAG_DEALS -> {
-                R.string.exp_tag_deals_summary
+            FilterSwitch.HIDE_CONTENT_FROM_APPS -> {
+                R.string.hide_content_from_apps_summary
             }
 
 
@@ -282,24 +244,15 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_PRE_REGISTRATION_GAMES -> Icons.Outlined.Event
             FilterSwitch.HIDE_SEARCH_PROMOTIONS -> Icons.AutoMirrored.Outlined.ManageSearch
             FilterSwitch.SORT_SEARCH_RESULTS -> Icons.Outlined.Sort
-            FilterSwitch.EXP_CLUSTER_216 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CLUSTER_106 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CLUSTER_141 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CLUSTER_142 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CLUSTER_90 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CLUSTER_140 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_63 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_88 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_133 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_103 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CLUSTER_164 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_108 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_105 -> Icons.Outlined.Science
-            FilterSwitch.EXP_CARD_116 -> Icons.Outlined.Science
-            FilterSwitch.EXP_TAG_WEBTOON -> Icons.Outlined.Science
-            FilterSwitch.EXP_TAG_MANGA -> Icons.Outlined.Science
-            FilterSwitch.EXP_TAG_EVENTS -> Icons.Outlined.Science
-            FilterSwitch.EXP_TAG_DEALS -> Icons.Outlined.Science
+            FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> Icons.Outlined.VideoLibrary
+            FilterSwitch.HIDE_MOVIES_AND_TV -> Icons.Outlined.Movie
+            FilterSwitch.HIDE_AUDIOBOOK_PICKS -> Icons.Outlined.Headphones
+            FilterSwitch.HIDE_SPORTS_SHELVES -> Icons.Outlined.SportsBasketball
+            FilterSwitch.HIDE_MANGA_PREVIEWS -> Icons.Outlined.AutoStories
+            FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> Icons.Outlined.Brush
+            FilterSwitch.HIDE_DEALS -> Icons.Outlined.LocalOffer
+            FilterSwitch.HIDE_EVENTS -> Icons.Outlined.Event
+            FilterSwitch.HIDE_CONTENT_FROM_APPS -> Icons.Outlined.Widgets
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
