@@ -53,6 +53,7 @@ import eu.hxreborn.gplayadblock.settings.ui.screen.AppearanceScreen
 import eu.hxreborn.gplayadblock.settings.ui.screen.CategoryScreen
 import eu.hxreborn.gplayadblock.settings.ui.screen.HomeScreen
 import eu.hxreborn.gplayadblock.settings.ui.screen.LicensesScreen
+import eu.hxreborn.gplayadblock.settings.ui.screen.ModuleLogScreen
 import eu.hxreborn.gplayadblock.settings.ui.theme.GPlayAdblockTheme
 import eu.hxreborn.gplayadblock.settings.ui.theme.isReducedMotion
 
@@ -69,6 +70,8 @@ sealed interface Destination {
 
     data object Licenses : Destination
 
+    data object ModuleLog : Destination
+
     fun toRoute(): String =
         when (this) {
             Home -> HOME
@@ -76,6 +79,7 @@ sealed interface Destination {
             Appearance -> APPEARANCE
             About -> ABOUT
             Licenses -> LICENSES
+            ModuleLog -> MODULE_LOG
         }
 
     companion object {
@@ -84,6 +88,7 @@ sealed interface Destination {
         private const val APPEARANCE = "appearance"
         private const val ABOUT = "about"
         private const val LICENSES = "licenses"
+        private const val MODULE_LOG = "module_log"
 
         fun fromRoute(route: String): Destination =
             when {
@@ -97,6 +102,10 @@ sealed interface Destination {
 
                 route == LICENSES -> {
                     Licenses
+                }
+
+                route == MODULE_LOG -> {
+                    ModuleLog
                 }
 
                 route.startsWith(CATEGORY) -> {
@@ -208,6 +217,7 @@ private fun SettingsNavigation(
                             state = state,
                             onOpenCategory = { backStack.add(Destination.Category(it)) },
                             onOpenAppearance = { backStack.add(Destination.Appearance) },
+                            onOpenModuleLog = { backStack.add(Destination.ModuleLog) },
                             onOpenAbout = { backStack.add(Destination.About) },
                         )
                     }
@@ -235,6 +245,16 @@ private fun SettingsNavigation(
                     }
                     entry<Destination.Licenses> {
                         LicensesScreen(onBack = { popIfTop(Destination.Licenses) })
+                    }
+                    entry<Destination.ModuleLog> {
+                        val logViewModel: ModuleLogViewModel = viewModel()
+                        val logState by logViewModel.state.collectAsStateWithLifecycle()
+                        ModuleLogScreen(
+                            state = logState,
+                            onRefresh = logViewModel::refresh,
+                            onClear = logViewModel::clear,
+                            onBack = { popIfTop(Destination.ModuleLog) },
+                        )
                     }
                     entry<Destination.Appearance> {
                         AppearanceScreen(

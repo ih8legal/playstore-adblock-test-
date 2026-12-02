@@ -24,6 +24,24 @@
     <string name="section_app">App</string>
     <string name="appearance_title">Appearance and icon</string>
     <string name="about_title">About</string>
+    <string name="module_log_title">Module log</string>
+    <string name="module_log_summary">Messages from the module inside Play Store</string>
+    <string name="log_search">Search this log</string>
+    <string name="log_clear_search">Clear search</string>
+    <string name="log_clear_filters">Clear filters</string>
+    <string name="log_line_count">%1$d of %2$d lines</string>
+    <string name="log_wrap">Wrap long lines</string>
+    <string name="log_copy">Copy</string>
+    <string name="log_refresh">Refresh</string>
+    <string name="log_filter_level">Filter by level</string>
+    <string name="log_filter_all">All</string>
+    <string name="log_filter_warnings">Warnings</string>
+    <string name="log_filter_errors">Errors</string>
+    <string name="log_filter_empty">No lines match</string>
+    <string name="log_empty">No module log lines yet. Open Play Store, then refresh</string>
+    <string name="log_root_denied">Root denied. Grant it in your root manager, then refresh</string>
+    <string name="log_jump_top">Jump to the oldest line</string>
+    <string name="log_jump_bottom">Jump to the newest line</string>
     <string name="about_summary">Version, contributors and links</string>
 
     <string name="category_content">Content</string>
@@ -177,4 +195,5 @@
     <string name="minimum_ratings_500">500 ratings</string>
     <string name="minimum_ratings_1000">1,000 ratings</string>
     <string name="search_sorting_footnote">Sorting starts with the results on screen and continues as Play Store loads more, so the top of the list can change for a few seconds. Highest rated uses the stars Play Store shows and breaks ties by number of ratings. Apps under the minimum come after the rest, and apps without ratings come last.</string>
+    <string name="log_clear">Clear log</string>
 </resources>
