@@ -47,8 +47,9 @@ class ModuleLogViewModel(
                             }
                         }
 
-                        is LogRead.Lines ->
+                        is LogRead.Lines -> {
                             ModuleLogState(loading = false, entries = parseModuleLog(read.lines))
+                        }
                     }
             }
     }
