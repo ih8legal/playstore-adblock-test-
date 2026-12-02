@@ -160,6 +160,11 @@ object StreamResponseFilter {
                         removableCasesById.keys,
                         parentMap,
                     )
+                Logger.info(
+                    "DIAG response fallback root=${rootChildIds.size} nodes=${nodeWrappers.size} " +
+                        "removable=${removableCasesById.size} " +
+                        "keep=${keep?.let { removableCasesById[it]?.let(classifier::caseName) }}",
+                )
                 if (keep != null) {
                     removableIds =
                         RemovableNodes.selectKeeping(

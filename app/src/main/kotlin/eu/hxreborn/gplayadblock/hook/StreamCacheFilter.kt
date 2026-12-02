@@ -185,6 +185,11 @@ object StreamCacheFilter {
                         removableCasesByKey.keys,
                         parentMap,
                     )
+                Logger.info(
+                    "DIAG cache fallback root=${rootList.size} nodes=${nodeMap.size} " +
+                        "removable=${removableCasesByKey.size} " +
+                        "keep=${keep?.let { removableCasesByKey[it]?.let(classifier::caseName) }}",
+                )
                 if (keep != null) {
                     removableKeys =
                         RemovableNodes.selectKeeping(
