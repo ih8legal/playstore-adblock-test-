@@ -40,6 +40,7 @@ class FullRemovalPolicyTest {
         hidePreRegistrationGames: Boolean = false,
         hideSearchPromotions: Boolean = false,
         shelfClusters: Set<Int> = emptySet(),
+        shelfTags: List<String> = emptyList(),
     ) = FullRemovalPolicy(
         sponsored = sponsored,
         presentationKindField = field<Presentation>("kind"),
@@ -54,6 +55,7 @@ class FullRemovalPolicyTest {
         hidePreRegistrationGames = hidePreRegistrationGames,
         hideSearchPromotions = hideSearchPromotions,
         shelfClusters = shelfClusters,
+        shelfTags = shelfTags.map { it.toByteArray(Charsets.US_ASCII) },
     )
 
     private val everyFilterOn =
@@ -185,6 +187,35 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `a shelf with the server log tag is removed only when its filter is on`() {
+        val presentation = cluster(2, serverLogs = "shelf_$WEBCOMIC_TAG:1")
+        assertFalse(everyFilterOn.isRemovable(everyFilterOn.classify(presentation)))
+        val on = policy(shelfTags = listOf(WEBCOMIC_TAG))
+        val case = on.classify(presentation)
+        assertTrue(on.isRemovable(case))
+        assertTrue(on.isUserFilter(case))
+        assertEquals("shelf:tag", on.caseName(case))
+        assertFalse(on.isRemovable(on.classify(cluster(2, serverLogs = "other_shelf"))))
+        assertFalse(on.isRemovable(on.classify(cluster(2))))
+    }
+
+    @Test
+    fun `a sponsored shelf carrying the tag stays an ad`() {
+        val presentation = cluster(2, serverLogs = "${WEBCOMIC_TAG}_ads_slot_1")
+        val on = policy(shelfTags = listOf(WEBCOMIC_TAG))
+        val case = on.classify(presentation)
+        assertEquals(PresentationClassifier.GENERIC_AD_CLUSTER, case)
+        assertFalse(on.isUserFilter(case))
+    }
+
+    @Test
+    fun `a tag inside the cluster payload does not classify the cluster`() {
+        val presentation = cluster(2, payload = WEBCOMIC_TAG.toByteArray(Charsets.US_ASCII))
+        val on = policy(shelfTags = listOf(WEBCOMIC_TAG))
+        assertFalse(on.isRemovable(on.classify(presentation)))
+    }
+
+    @Test
     fun `a marker inside the cluster payload does not classify the cluster`() {
         val presentation =
             cluster(2, payload = "pre_registration_games".toByteArray(Charsets.US_ASCII))
@@ -232,5 +263,6 @@ class FullRemovalPolicyTest {
         const val LIVE_OPS_CARD_KIND = 32
         const val ITEM_AD_INFO_BIT = 2
         const val SHORTS_AND_DRAMAS_CLUSTER = 216
+        const val WEBCOMIC_TAG = "COMIC_PRE_READ_WEBTOON"
     }
 }

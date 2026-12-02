@@ -33,6 +33,11 @@ sealed interface ShelfMatch {
     data class Cluster(
         val case: Int,
     ) : ShelfMatch
+
+    /** A shelf whose server log tag contains [tag]. */
+    data class ServerLogTag(
+        val tag: String,
+    ) : ShelfMatch
 }
 
 enum class FilterSwitch(
@@ -49,6 +54,11 @@ enum class FilterSwitch(
         "hide_shorts_and_dramas",
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(216),
+    ),
+    HIDE_WEBCOMIC_PREVIEWS(
+        "hide_webcomic_previews",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLogTag("COMIC_PRE_READ_WEBTOON"),
     ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
