@@ -33,6 +33,11 @@ sealed interface ShelfMatch {
     data class Cluster(
         val case: Int,
     ) : ShelfMatch
+
+    /** Any shelf holding cards of the given kind. */
+    data class Card(
+        val kind: Int,
+    ) : ShelfMatch
 }
 
 enum class FilterSwitch(
@@ -49,6 +54,11 @@ enum class FilterSwitch(
         "hide_shorts_and_dramas",
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(216),
+    ),
+    HIDE_AUDIOBOOK_PICKS(
+        "hide_audiobook_picks",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.Card(88),
     ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),

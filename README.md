@@ -60,7 +60,7 @@ first APK in a release, which is Core.
 Turn on the ones you want in the settings app. Ad blocking works without them:
 
 - **Content**: editorial promotion cards, and the pre-registration games, promoted search, Play shorts
-  and bite-size dramas shelves
+  and bite-size dramas shelves, the audiobook picks shelf
 - **Sort search results** adds a **Sort** chip to Play Store search results on phones, with
   **Most downloaded** and **Highest rated**
 - **Account menu**: notification badge, Help & feedback, Personalization, Play Points reminder,
