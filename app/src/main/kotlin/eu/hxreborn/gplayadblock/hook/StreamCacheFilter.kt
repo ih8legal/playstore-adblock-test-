@@ -194,8 +194,6 @@ object StreamCacheFilter {
                         presentationRewrites[key] = field to blanked
                     }
                 }
-                Logger.info("DIAG kept shelf presentation: ${ReflectDump.dump(presentation)}")
-                }
                 Logger.info(
                     "DIAG cache fallback root=${rootList.size} nodes=${nodeMap.size} " +
                         "removable=${removableCasesByKey.size} " +

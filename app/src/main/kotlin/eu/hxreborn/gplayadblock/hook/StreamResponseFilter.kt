@@ -170,8 +170,6 @@ object StreamResponseFilter {
                         presentationsById[id]?.let { HeaderBlanker.blank(it, editor) }
                     if (wrapper != null && blanked != null) presentationRewrites[wrapper] = blanked
                 }
-                Logger.info("DIAG kept shelf presentation: $dump")
-                }
                 Logger.info(
                     "DIAG response fallback root=${rootChildIds.size} nodes=${nodeWrappers.size} " +
                         "removable=${removableCasesById.size} " +
