@@ -154,12 +154,19 @@ object StreamResponseFilter {
                 // never load more, so one root shelf the person filtered stays. It has to be a
                 // root child, or transformRoot would still drop it through an ancestor.
                 val rootChildSet = rootChildIds.toSet()
+                val adSlot =
+                    rootChildIds.firstOrNull {
+                        removableCasesById[it] == PresentationClassifier.GENERIC_AD_CLUSTER
+                    }
                 val keep =
-                    RemovableNodes.topmost(
-                        removableCasesById.keys.filter { isUserFilter(it) && it in rootChildSet },
-                        removableCasesById.keys,
-                        parentMap,
-                    )
+                    adSlot
+                        ?: RemovableNodes.topmost(
+                            removableCasesById.keys.filter {
+                                isUserFilter(it) && it in rootChildSet
+                            },
+                            removableCasesById.keys,
+                            parentMap,
+                        )
                 Logger.info(
                     "DIAG response fallback root=${rootChildIds.size} nodes=${nodeWrappers.size} " +
                         "removable=${removableCasesById.size} " +

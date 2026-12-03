@@ -179,12 +179,19 @@ object StreamCacheFilter {
                     classifier.isUserFilter(removableCasesByKey[key] ?: 0)
                 }
                 val rootKeys = rootList.mapNotNull { child -> child?.let(keyFor) }.toSet()
+                val adSlot =
+                    rootList.firstNotNullOfOrNull { child ->
+                        child?.let(keyFor)?.takeIf {
+                            removableCasesByKey[it] == PresentationClassifier.GENERIC_AD_CLUSTER
+                        }
+                    }
                 val keep =
-                    RemovableNodes.topmost(
-                        removableCasesByKey.keys.filter { it in rootKeys && isUserFilter(it) },
-                        removableCasesByKey.keys,
-                        parentMap,
-                    )
+                    adSlot
+                        ?: RemovableNodes.topmost(
+                            removableCasesByKey.keys.filter { it in rootKeys && isUserFilter(it) },
+                            removableCasesByKey.keys,
+                            parentMap,
+                        )
                 Logger.info(
                     "DIAG cache fallback root=${rootList.size} nodes=${nodeMap.size} " +
                         "removable=${removableCasesByKey.size} " +
@@ -192,12 +199,7 @@ object StreamCacheFilter {
                 )
                 if (keep != null) {
                     removableKeys =
-                        RemovableNodes.selectKeeping(
-                            removableCasesByKey.keys,
-                            keep,
-                            parentMap,
-                            isUserFilter,
-                        )
+                        RemovableNodes.shell(removableCasesByKey.keys, keep, parentMap)
                 }
             }
 
