@@ -163,16 +163,18 @@ object StreamResponseFilter {
                 Logger.info(
                     "DIAG response fallback root=${rootChildIds.size} nodes=${nodeWrappers.size} " +
                         "removable=${removableCasesById.size} " +
-                        "keep=${keep?.let { removableCasesById[it]?.let(classifier::caseName) }}",
+                        "keep=${keep?.let { removableCasesById[it]?.let(classifier::caseName) }} " +
+                        "rootPaginated=${decodedRoots.values.map {
+                            rootChildrenField.get(it)?.let(::paginated)
+                        }} " +
+                        "rootChildren=${rootChildIds.map {
+                            "${removableCasesById[it]?.let(classifier::caseName)}:" +
+                                "${parentMap[it]?.childIds?.size}:${parentMap[it]?.paginated}"
+                        }}",
                 )
                 if (keep != null) {
                     removableIds =
-                        RemovableNodes.selectKeeping(
-                            removableCasesById.keys,
-                            keep,
-                            parentMap,
-                            isUserFilter,
-                        )
+                        RemovableNodes.shell(removableCasesById.keys, keep, parentMap)
                 }
             }
             val replacement =

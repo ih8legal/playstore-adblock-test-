@@ -35,6 +35,13 @@ internal object RemovableNodes {
         exempt: (T) -> Boolean = { true },
     ): Set<T> = select(without(removable, keep, parents, exempt), parents) - keep
 
+    /** EXPERIMENT: like [selectKeeping] but [keep] is emptied, so only a bare shelf stays. */
+    fun <T> shell(
+        removable: Set<T>,
+        keep: T,
+        parents: Map<T, Parent<T>>,
+    ): Set<T> = select(removable + descendants(listOf(keep), parents), parents) - keep
+
     /** The first of [candidates] that is not below any removable node, so nothing hides it. */
     fun <T> topmost(
         candidates: List<T>,
