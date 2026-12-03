@@ -115,6 +115,7 @@ object StreamResponseFilter {
             val decodedNodes = IdentityHashMap<Any, Any>()
             val presentationRewrites = IdentityHashMap<Any, Any>()
             val removableCasesById = LinkedHashMap<Any, Int>()
+            val presentationsById = HashMap<Any, Any>()
             for (wrapper in nodeWrappers) {
                 val decoded = decodeNode(wrapper) ?: continue
                 decodedNodes[wrapper] = decoded
@@ -125,6 +126,7 @@ object StreamResponseFilter {
                 val case = classifier.classify(presentation)
                 if (!classifier.isRemovable(case)) continue
                 val id = nodeIdField.get(wrapper) ?: continue
+                presentationsById[id] = presentation
                 removableCasesById[id] = case
             }
             if (removableCasesById.isEmpty() && presentationRewrites.isEmpty()) return null
@@ -154,19 +156,16 @@ object StreamResponseFilter {
                 // never load more, so one root shelf the person filtered stays. It has to be a
                 // root child, or transformRoot would still drop it through an ancestor.
                 val rootChildSet = rootChildIds.toSet()
-                val adSlot =
-                    rootChildIds.firstOrNull {
-                        removableCasesById[it] == PresentationClassifier.GENERIC_AD_CLUSTER
-                    }
                 val keep =
-                    adSlot
-                        ?: RemovableNodes.topmost(
-                            removableCasesById.keys.filter {
-                                isUserFilter(it) && it in rootChildSet
-                            },
-                            removableCasesById.keys,
-                            parentMap,
-                        )
+                    RemovableNodes.topmost(
+                        removableCasesById.keys.filter { isUserFilter(it) && it in rootChildSet },
+                        removableCasesById.keys,
+                        parentMap,
+                    )
+                keep?.let { id ->
+                    val dump = ReflectDump.dump(presentationsById[id])
+                    Logger.info("DIAG kept shelf presentation: $dump")
+                }
                 Logger.info(
                     "DIAG response fallback root=${rootChildIds.size} nodes=${nodeWrappers.size} " +
                         "removable=${removableCasesById.size} " +
