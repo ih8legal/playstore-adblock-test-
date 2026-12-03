@@ -116,6 +116,7 @@ object StreamResponseFilter {
             val presentationRewrites = IdentityHashMap<Any, Any>()
             val removableCasesById = LinkedHashMap<Any, Int>()
             val presentationsById = HashMap<Any, Any>()
+            val wrappersById = HashMap<Any, Any>()
             for (wrapper in nodeWrappers) {
                 val decoded = decodeNode(wrapper) ?: continue
                 decodedNodes[wrapper] = decoded
@@ -127,6 +128,7 @@ object StreamResponseFilter {
                 if (!classifier.isRemovable(case)) continue
                 val id = nodeIdField.get(wrapper) ?: continue
                 presentationsById[id] = presentation
+                wrappersById[id] = wrapper
                 removableCasesById[id] = case
             }
             if (removableCasesById.isEmpty() && presentationRewrites.isEmpty()) return null
@@ -163,8 +165,12 @@ object StreamResponseFilter {
                         parentMap,
                     )
                 keep?.let { id ->
-                    val dump = ReflectDump.dump(presentationsById[id])
-                    Logger.info("DIAG kept shelf presentation: $dump")
+                    val wrapper = wrappersById[id]
+                    val blanked =
+                        presentationsById[id]?.let { HeaderBlanker.blank(it, editor) }
+                    if (wrapper != null && blanked != null) presentationRewrites[wrapper] = blanked
+                }
+                Logger.info("DIAG kept shelf presentation: $dump")
                 }
                 Logger.info(
                     "DIAG response fallback root=${rootChildIds.size} nodes=${nodeWrappers.size} " +

@@ -186,8 +186,15 @@ object StreamCacheFilter {
                         parentMap,
                     )
                 keep?.let { key ->
-                    val presentation = records[key]?.node?.let(presentationAccessor::invoke)
-                    Logger.info("DIAG kept shelf presentation: ${ReflectDump.dump(presentation)}")
+                    val node = records[key]?.node
+                    val presentation = node?.let(presentationAccessor::invoke)
+                    val field = presentation?.let { presentationField(node, it) }
+                    val blanked = presentation?.let { HeaderBlanker.blank(it, editor) }
+                    if (field != null && blanked != null) {
+                        presentationRewrites[key] = field to blanked
+                    }
+                }
+                Logger.info("DIAG kept shelf presentation: ${ReflectDump.dump(presentation)}")
                 }
                 Logger.info(
                     "DIAG cache fallback root=${rootList.size} nodes=${nodeMap.size} " +
