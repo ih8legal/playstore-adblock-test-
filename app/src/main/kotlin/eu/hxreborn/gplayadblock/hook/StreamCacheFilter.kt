@@ -141,6 +141,7 @@ object StreamCacheFilter {
             val presentationRewrites = HashMap<String, Pair<Field, Any>>()
             for ((key, record) in records) {
                 val presentation = presentationAccessor.invoke(record.node) ?: continue
+                LayoutProbe.log(presentation)
                 val case = classifier.classify(presentation)
                 if (classifier.isRemovable(case)) {
                     removableCasesByKey[key] = case
