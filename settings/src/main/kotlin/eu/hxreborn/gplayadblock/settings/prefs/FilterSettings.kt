@@ -60,6 +60,11 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.ServerLog("hardware_shop_deals_cluster"),
     ),
+    HIDE_MANGA_PREVIEWS(
+        "hide_manga_previews",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("COMIC_PRE_READ_MANGA"),
+    ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),
