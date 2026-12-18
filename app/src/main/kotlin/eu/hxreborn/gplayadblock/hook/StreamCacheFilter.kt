@@ -138,10 +138,12 @@ object StreamCacheFilter {
                     key to record(node, keyFor)
                 }
             val removableCasesByKey = LinkedHashMap<String, Int>()
+            val shelfNodeKeys = HashSet<String>()
             val presentationRewrites = HashMap<String, Pair<Field, Any>>()
             for ((key, record) in records) {
                 val presentation = presentationAccessor.invoke(record.node) ?: continue
                 val case = classifier.classify(presentation)
+                if (classifier.isShelf(presentation)) shelfNodeKeys += key
                 if (classifier.isRemovable(case)) {
                     removableCasesByKey[key] = case
                 } else {
@@ -169,26 +171,33 @@ object StreamCacheFilter {
                         record.hasContinuation,
                     )
                 }
-            var removableKeys = RemovableNodes.select(removableCasesByKey.keys, parentMap)
+            val shelfKeys =
+                RemovableNodes.parentsOf(
+                    removableCasesByKey.filterValues(classifier::isShelfCard).keys,
+                    parentMap,
+                    shelfNodeKeys,
+                )
+            val removable = removableCasesByKey.keys + shelfKeys
+            var removableKeys = RemovableNodes.select(removable, parentMap)
             if (rootList.isNotEmpty() &&
                 rootList.all { child -> child != null && keyFor(child) in removableKeys }
             ) {
                 // An empty first page makes the Apps tab show "No results found" instead of
                 // fetching more, so one shelf the person filtered stays.
                 val isUserFilter = { key: String ->
-                    classifier.isUserFilter(removableCasesByKey[key] ?: 0)
+                    key in shelfKeys || classifier.isUserFilter(removableCasesByKey[key] ?: 0)
                 }
                 val rootKeys = rootList.mapNotNull { child -> child?.let(keyFor) }.toSet()
                 val keep =
                     RemovableNodes.topmost(
-                        removableCasesByKey.keys.filter { it in rootKeys && isUserFilter(it) },
-                        removableCasesByKey.keys,
+                        removable.filter { it in rootKeys && isUserFilter(it) },
+                        removable,
                         parentMap,
                     )
                 if (keep != null) {
                     removableKeys =
                         RemovableNodes.selectKeeping(
-                            removableCasesByKey.keys,
+                            removable,
                             keep,
                             parentMap,
                             isUserFilter,

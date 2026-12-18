@@ -182,4 +182,21 @@ class RemovableNodesTest {
 
         assertEquals(setOf("ad1", "ad2"), kept)
     }
+
+    @Test
+    fun `a matched card takes its shelf with it but not another node that holds it`() {
+        val parents =
+            mapOf(
+                "shelf" to parent("card", "other"),
+                "page" to parent("shelf", "card2"),
+            )
+
+        val shelves = RemovableNodes.parentsOf(setOf("card", "card2"), parents, setOf("shelf"))
+
+        assertEquals(setOf("shelf"), shelves)
+        assertEquals(
+            setOf("card", "card2", "shelf"),
+            RemovableNodes.select(setOf("card", "card2") + shelves, parents) - "page",
+        )
+    }
 }
