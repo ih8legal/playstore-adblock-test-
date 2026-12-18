@@ -147,7 +147,8 @@ object StreamResponseFilter {
                     (children?.let { childIdsField.get(it) } as? List<*>).orEmpty().filterNotNull()
                 }
             val isUserFilter = { id: Any -> classifier.isUserFilter(removableCasesById[id] ?: 0) }
-            if (rootChildIds.isNotEmpty() &&
+            if (!EmptyPageRescue.disableFallback &&
+                rootChildIds.isNotEmpty() &&
                 RemovableNodes.survivors(rootChildIds, removableIds, parentMap).isEmpty()
             ) {
                 // A page with no root child left makes the Apps tab say "No results found" and

@@ -170,7 +170,8 @@ object StreamCacheFilter {
                     )
                 }
             var removableKeys = RemovableNodes.select(removableCasesByKey.keys, parentMap)
-            if (rootList.isNotEmpty() &&
+            if (!EmptyPageRescue.disableFallback &&
+                rootList.isNotEmpty() &&
                 rootList.all { child -> child != null && keyFor(child) in removableKeys }
             ) {
                 // An empty first page makes the Apps tab show "No results found" instead of

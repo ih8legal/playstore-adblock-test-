@@ -10,6 +10,7 @@ import eu.hxreborn.gplayadblock.discovery.DexKitResolver
 import eu.hxreborn.gplayadblock.discovery.HookGroup
 import eu.hxreborn.gplayadblock.discovery.ResolvedTargets
 import eu.hxreborn.gplayadblock.discovery.TargetCache
+import eu.hxreborn.gplayadblock.hook.EmptyPageRescue
 import eu.hxreborn.gplayadblock.hook.PresentationClassifier
 import eu.hxreborn.gplayadblock.hook.SearchSuggestionFilter
 import eu.hxreborn.gplayadblock.hook.SpotlightHeaderFilter
@@ -128,6 +129,15 @@ class PlayStoreAdblockModule : XposedModule() {
                             cacheKey,
                         )
                     val installed = installHookGroups(classLoader, targets, variant)
+                    if (packageInfo.longVersionCode == EmptyPageRescue.TARGET_VERSION_CODE) {
+                        try {
+                            EmptyPageRescue.install(this, classLoader)
+                        } catch (exception: Exception) {
+                            Logger.warn("DIAG rescue install failed", exception)
+                        }
+                    } else {
+                        Logger.info("DIAG rescue skipped for ${packageInfo.longVersionCode}")
+                    }
                     val active = installed.joinToString(",", "[", "]")
                     val missing = REQUIRED_HOOK_GROUPS - installed
                     if (missing.isEmpty()) {
