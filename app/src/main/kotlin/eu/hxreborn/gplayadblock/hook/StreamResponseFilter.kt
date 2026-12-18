@@ -115,6 +115,7 @@ object StreamResponseFilter {
             val decodedNodes = IdentityHashMap<Any, Any>()
             val presentationRewrites = IdentityHashMap<Any, Any>()
             val removableCasesById = LinkedHashMap<Any, Int>()
+            val shelfNodeIds = HashSet<Any>()
             for (wrapper in nodeWrappers) {
                 val decoded = decodeNode(wrapper) ?: continue
                 decodedNodes[wrapper] = decoded
@@ -123,6 +124,9 @@ object StreamResponseFilter {
                     presentationRewrites[wrapper] = stripped
                 }
                 val case = classifier.classify(presentation)
+                if (classifier.isShelf(presentation)) {
+                    nodeIdField.get(wrapper)?.let(shelfNodeIds::add)
+                }
                 if (!classifier.isRemovable(case)) continue
                 val id = nodeIdField.get(wrapper) ?: continue
                 removableCasesById[id] = case
@@ -140,13 +144,22 @@ object StreamResponseFilter {
                 }
 
             val parentMap = parents(decodedNodes)
-            var removableIds = RemovableNodes.select(removableCasesById.keys, parentMap)
+            val shelfIds =
+                RemovableNodes.parentsOf(
+                    removableCasesById.filterValues(classifier::isShelfCard).keys,
+                    parentMap,
+                    shelfNodeIds,
+                )
+            val removable = removableCasesById.keys + shelfIds
+            var removableIds = RemovableNodes.select(removable, parentMap)
             val rootChildIds =
                 decodedRoots.values.flatMap { decoded ->
                     val children = rootChildrenField.get(decoded)
                     (children?.let { childIdsField.get(it) } as? List<*>).orEmpty().filterNotNull()
                 }
-            val isUserFilter = { id: Any -> classifier.isUserFilter(removableCasesById[id] ?: 0) }
+            val isUserFilter = { id: Any ->
+                id in shelfIds || classifier.isUserFilter(removableCasesById[id] ?: 0)
+            }
             if (rootChildIds.isNotEmpty() &&
                 RemovableNodes.survivors(rootChildIds, removableIds, parentMap).isEmpty()
             ) {
@@ -156,14 +169,14 @@ object StreamResponseFilter {
                 val rootChildSet = rootChildIds.toSet()
                 val keep =
                     RemovableNodes.topmost(
-                        removableCasesById.keys.filter { isUserFilter(it) && it in rootChildSet },
-                        removableCasesById.keys,
+                        removable.filter { isUserFilter(it) && it in rootChildSet },
+                        removable,
                         parentMap,
                     )
                 if (keep != null) {
                     removableIds =
                         RemovableNodes.selectKeeping(
-                            removableCasesById.keys,
+                            removable,
                             keep,
                             parentMap,
                             isUserFilter,

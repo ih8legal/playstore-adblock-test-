@@ -30,6 +30,7 @@ class FullRemovalPolicy internal constructor(
     private val hideSearchPromotions: Boolean,
     private val shelfClusters: Set<Int> = emptySet(),
     shelfMarkers: Set<String> = emptySet(),
+    private val shelfCards: Set<Int> = emptySet(),
     internal val embeddedFields: EmbeddedEditorialFields =
         EmbeddedEditorialFields(emptyMap(), emptyMap()),
     private val reportFailure: (Exception) -> Unit = { exception ->
@@ -43,6 +44,7 @@ class FullRemovalPolicy internal constructor(
             MarkerShelf(SHELF_MARKER_BASE - index, marker, marker.toByteArray(Charsets.US_ASCII))
         }
     private val markerSentinels = markerShelves.associateBy { it.sentinel }
+    private val cardSentinels = shelfCards.mapTo(mutableSetOf()) { SHELF_CARD_BASE - it }
 
     override fun classify(presentation: Any): Int {
         val sponsoredCase = sponsored.classify(presentation)
@@ -60,6 +62,11 @@ class FullRemovalPolicy internal constructor(
             case == PRE_REGISTRATION_GAMES_CLUSTER ||
             case == SEARCH_PROMOTION_CLUSTER
 
+    override fun isShelfCard(case: Int): Boolean = case in cardSentinels
+
+    override fun isShelf(presentation: Any): Boolean =
+        presentationKindField.getInt(presentation) == PresentationClassifier.CLUSTER_PRESENTATION
+
     override fun isUserFilter(case: Int): Boolean =
         isShelfCase(case) ||
             case == EDITORIAL_PROMOTION_CARD ||
@@ -73,11 +80,12 @@ class FullRemovalPolicy internal constructor(
             SEARCH_PROMOTION_CLUSTER -> "cluster:searchPromotion"
             in clusterSentinels -> "shelf:cluster${SHELF_CLUSTER_BASE - case}"
             in markerSentinels -> "shelf:log:${markerSentinels.getValue(case).marker}"
+            in cardSentinels -> "shelf:card${SHELF_CARD_BASE - case}"
             else -> sponsored.caseName(case)
         }
 
     private fun isShelfCase(case: Int): Boolean =
-        case in clusterSentinels || case in markerSentinels
+        case in clusterSentinels || case in markerSentinels || case in cardSentinels
 
     override fun strippedPresentation(
         presentation: Any,
@@ -177,7 +185,8 @@ class FullRemovalPolicy internal constructor(
     private fun contentCase(presentation: Any): Int? =
         when (presentationKindField.getInt(presentation)) {
             PresentationClassifier.CARD_PRESENTATION -> {
-                if (hideLiveOps) editorialPromotionCase(presentation) else null
+                shelfCardCase(presentation)
+                    ?: if (hideLiveOps) editorialPromotionCase(presentation) else null
             }
 
             PresentationClassifier.CLUSTER_PRESENTATION -> {
@@ -196,6 +205,14 @@ class FullRemovalPolicy internal constructor(
                 null
             }
         }
+
+    private fun shelfCardCase(presentation: Any): Int? {
+        if (shelfCards.isEmpty()) return null
+        val card = presentationPayloadField.get(presentation)
+        if (card == null || !cardKindField.declaringClass.isInstance(card)) return null
+        val kind = cardKindField.getInt(card)
+        return (SHELF_CARD_BASE - kind).takeIf { kind in shelfCards }
+    }
 
     private fun shelfClusterCase(presentation: Any): Int? {
         if (shelfClusters.isEmpty()) return null
@@ -249,6 +266,7 @@ class FullRemovalPolicy internal constructor(
         const val SEARCH_PROMOTION_CLUSTER = -6
         const val SHELF_CLUSTER_BASE = -1000
         const val SHELF_MARKER_BASE = -1_000_000
+        const val SHELF_CARD_BASE = -2000
         const val LIVE_OPS_CARD_KIND = 32
         const val EMBEDDED_LIVE_OPS_FIELD = 2
         val LIVE_OP_DETAILS_MARKER = "apps/liveOpDetails".toByteArray(Charsets.US_ASCII)
@@ -295,6 +313,10 @@ class FullRemovalPolicy internal constructor(
                 shelfMarkers =
                     shelves.filterIsInstance<ShelfMatch.ServerLog>().mapTo(mutableSetOf()) {
                         it.marker
+                    },
+                shelfCards =
+                    shelves.filterIsInstance<ShelfMatch.Card>().mapTo(mutableSetOf()) {
+                        it.kind
                     },
             )
         }
