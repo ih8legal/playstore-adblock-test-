@@ -73,6 +73,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.SORT_SEARCH_RESULTS -> R.string.sort_search_results
             FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> R.string.hide_shorts_and_dramas
             FilterSwitch.HIDE_DEVICE_DEALS -> R.string.hide_device_deals
+            FilterSwitch.HIDE_EVENTS -> R.string.hide_events
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -121,6 +122,10 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_DEVICE_DEALS -> {
                 R.string.hide_device_deals_summary
+            }
+
+            FilterSwitch.HIDE_EVENTS -> {
+                R.string.hide_events_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -217,6 +222,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.SORT_SEARCH_RESULTS -> Icons.AutoMirrored.Outlined.Sort
             FilterSwitch.HIDE_SHORTS_AND_DRAMAS -> Icons.Outlined.VideoLibrary
             FilterSwitch.HIDE_DEVICE_DEALS -> Icons.Outlined.LocalOffer
+            FilterSwitch.HIDE_EVENTS -> Icons.Outlined.Event
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
