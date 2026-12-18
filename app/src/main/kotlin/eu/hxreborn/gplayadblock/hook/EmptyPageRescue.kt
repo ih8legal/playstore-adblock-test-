@@ -57,9 +57,10 @@ internal object EmptyPageRescue {
                             val more = hasMore.getBoolean(state)
                             if (list != null && list.isEmpty()) {
                                 val target = stream.get(state)
+                                val name = builder.declaringClass.name
                                 Logger.info(
-                                    "DIAG rescue empty page builder=${builder.declaringClass.name}" +
-                                        " more=$more stream=${target?.javaClass?.name}",
+                                    "DIAG rescue empty page builder=$name more=$more " +
+                                        "stream=${target?.javaClass?.name}",
                                 )
                                 val first = asked.put(state, true) == null
                                 if (more && target != null && first) {
