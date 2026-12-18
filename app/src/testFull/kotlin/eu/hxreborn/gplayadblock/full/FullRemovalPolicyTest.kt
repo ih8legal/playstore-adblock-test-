@@ -198,6 +198,18 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `an events shelf is removed only when its filter is on`() {
+        val marker = "mid_stream_live_ops_cluster"
+        val presentation = cluster(MULTI_CONTENT_CLUSTER, serverLogs = marker)
+        assertFalse(everyFilterOn.isRemovable(everyFilterOn.classify(presentation)))
+        val on = policy(shelfMarkers = setOf(marker))
+        val case = on.classify(presentation)
+        assertTrue(on.isRemovable(case))
+        assertTrue(on.isUserFilter(case))
+        assertFalse(on.isRemovable(on.classify(cluster(MULTI_CONTENT_CLUSTER))))
+    }
+
+    @Test
     fun `a device deals filter leaves other shelves of the same cluster type`() {
         val on = policy(shelfMarkers = setOf(DEVICE_DEALS_MARKER))
         val others =
