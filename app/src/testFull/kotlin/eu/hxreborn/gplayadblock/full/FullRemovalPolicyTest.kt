@@ -238,6 +238,18 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `a manga previews shelf is removed only when its filter is on`() {
+        val marker = "COMIC_PRE_READ_MANGA"
+        val presentation = cluster(MULTI_CONTENT_CLUSTER, serverLogs = marker)
+        assertFalse(everyFilterOn.isRemovable(everyFilterOn.classify(presentation)))
+        val on = policy(shelfMarkers = setOf(marker))
+        val case = on.classify(presentation)
+        assertTrue(on.isRemovable(case))
+        assertTrue(on.isUserFilter(case))
+        assertFalse(on.isRemovable(on.classify(cluster(MULTI_CONTENT_CLUSTER))))
+    }
+
+    @Test
     fun `a device deals filter leaves other shelves of the same cluster type`() {
         val shelf = FilterSwitch.HIDE_DEVICE_DEALS.shelf as ShelfMatch.ServerLog
         val on = policy(shelfMarkers = shelf.markers)
