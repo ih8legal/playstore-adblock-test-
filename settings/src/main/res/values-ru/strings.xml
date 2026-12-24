@@ -182,6 +182,8 @@
     <string name="hide_sports_shelves_summary">Убирает разделы «Где смотреть» для NFL, NBA и других матчей</string>
     <string name="hide_content_from_apps">Скрывать контент из ваших приложений</string>
     <string name="hide_content_from_apps_summary">Убирает разделы «Контент из ваших приложений» и «Коллекции»</string>
+    <string name="hide_audiobook_picks">Скрывать аудиокниги</string>
+    <string name="hide_audiobook_picks_summary">Убирает раздел с отрывками новых аудиокниг</string>
     <string name="sort_search_results">Сортировать результаты поиска</string>
     <string name="sort_search_results_summary">Добавляет кнопку «Сортировка» в результаты поиска на телефонах</string>
     <string name="minimum_ratings_title">Минимум оценок для «Highest rated»</string>

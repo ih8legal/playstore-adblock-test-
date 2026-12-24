@@ -43,6 +43,7 @@ class FullRemovalPolicyTest {
         hideSearchPromotions: Boolean = false,
         shelfClusters: Set<Int> = emptySet(),
         shelfMarkers: Set<String> = emptySet(),
+        shelfCards: Set<Int> = emptySet(),
     ) = FullRemovalPolicy(
         sponsored = sponsored,
         presentationKindField = field<Presentation>("kind"),
@@ -58,6 +59,7 @@ class FullRemovalPolicyTest {
         hideSearchPromotions = hideSearchPromotions,
         shelfClusters = shelfClusters,
         shelfMarkers = shelfMarkers,
+        shelfCards = shelfCards,
     )
 
     private val everyFilterOn =
@@ -318,6 +320,38 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `a card of the filtered kind is removed only when its filter is on`() {
+        val presentation = card(AppCard(itemAdInfo = null), kind = AUDIOBOOK_CARD_KIND)
+        assertFalse(everyFilterOn.isRemovable(everyFilterOn.classify(presentation)))
+        val on = policy(shelfCards = setOf(AUDIOBOOK_CARD_KIND))
+        val case = on.classify(presentation)
+        assertTrue(on.isRemovable(case))
+        assertTrue(on.isUserFilter(case))
+        assertTrue(on.isShelfCard(case))
+        assertEquals("shelf:card88", on.caseName(case))
+        val other = on.classify(card(AppCard(itemAdInfo = null), kind = 1))
+        assertFalse(on.isRemovable(other))
+        assertFalse(on.isShelfCard(other))
+    }
+
+    @Test
+    fun `a sponsored card of the filtered kind stays an ad`() {
+        val presentation =
+            card(AppCard(AdMetadata(bitField = ITEM_AD_INFO_BIT)), kind = AUDIOBOOK_CARD_KIND)
+        val on = policy(shelfCards = setOf(AUDIOBOOK_CARD_KIND))
+        val case = on.classify(presentation)
+        assertEquals(PresentationClassifier.GENERIC_AD_CARD, case)
+        assertFalse(on.isUserFilter(case))
+        assertFalse(on.isShelfCard(case))
+    }
+
+    @Test
+    fun `only a cluster presentation is a shelf`() {
+        assertTrue(policy().isShelf(cluster(2)))
+        assertFalse(policy().isShelf(card(AppCard(itemAdInfo = null), kind = 1)))
+    }
+
+    @Test
     fun `a marker inside the cluster payload does not classify the cluster`() {
         val presentation =
             cluster(2, payload = "pre_registration_games".toByteArray(Charsets.US_ASCII))
@@ -367,5 +401,6 @@ class FullRemovalPolicyTest {
         const val SHORTS_AND_DRAMAS_CLUSTER = 216
         const val MULTI_CONTENT_CLUSTER = 111
         const val DEVICE_DEALS_MARKER = "hardware_shop_deals_cluster"
+        const val AUDIOBOOK_CARD_KIND = 88
     }
 }

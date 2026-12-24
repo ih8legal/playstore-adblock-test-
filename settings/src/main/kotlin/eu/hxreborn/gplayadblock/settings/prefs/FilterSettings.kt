@@ -40,6 +40,13 @@ sealed interface ShelfMatch {
     ) : ShelfMatch {
         constructor(vararg markers: String) : this(markers.toSet())
     }
+        val marker: String,
+    ) : ShelfMatch
+
+    /** Any shelf holding cards of the given kind; the shelf goes with the card. */
+    data class Card(
+        val kind: Int,
+    ) : ShelfMatch
 }
 
 enum class FilterSwitch(
@@ -92,6 +99,11 @@ enum class FilterSwitch(
         "hide_content_from_apps",
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(145),
+    ),
+    HIDE_AUDIOBOOK_PICKS(
+        "hide_audiobook_picks",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.Card(88),
     ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),

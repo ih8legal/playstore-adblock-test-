@@ -171,6 +171,8 @@
     <string name="hide_sports_shelves_summary">移除 NFL、NBA 等比赛的“在哪观看”栏目</string>
     <string name="hide_content_from_apps">隐藏来自你的应用的内容</string>
     <string name="hide_content_from_apps_summary">移除“来自你的应用的内容”和“收藏”栏目</string>
+    <string name="hide_audiobook_picks">隐藏有声书推荐</string>
+    <string name="hide_audiobook_picks_summary">移除新有声书试听栏目</string>
     <string name="sort_search_results">开启搜索结果排序</string>
     <string name="sort_search_results_summary">手机端搜索结果增加排序选择标签</string>
     <string name="minimum_ratings_title">高评分筛选最低评价数</string>
