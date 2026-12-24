@@ -36,6 +36,7 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_WEBCOMIC_PREVIEWS,
                         FilterSwitch.HIDE_MANGA_PREVIEWS,
                         FilterSwitch.HIDE_EVENTS,
+                        FilterSwitch.HIDE_MOVIES_AND_TV,
                         -> {
                             return@forEach
                         }

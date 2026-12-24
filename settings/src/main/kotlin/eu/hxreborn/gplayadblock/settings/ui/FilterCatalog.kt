@@ -20,6 +20,7 @@ import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Loyalty
+import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.RateReview
@@ -78,6 +79,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> R.string.hide_webcomic_previews
             FilterSwitch.HIDE_MANGA_PREVIEWS -> R.string.hide_manga_previews
             FilterSwitch.HIDE_EVENTS -> R.string.hide_events
+            FilterSwitch.HIDE_MOVIES_AND_TV -> R.string.hide_movies_and_tv
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -138,6 +140,10 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_EVENTS -> {
                 R.string.hide_events_summary
+            }
+
+            FilterSwitch.HIDE_MOVIES_AND_TV -> {
+                R.string.hide_movies_and_tv_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -237,6 +243,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> Icons.Outlined.Brush
             FilterSwitch.HIDE_MANGA_PREVIEWS -> Icons.Outlined.AutoStories
             FilterSwitch.HIDE_EVENTS -> Icons.Outlined.Event
+            FilterSwitch.HIDE_MOVIES_AND_TV -> Icons.Outlined.Movie
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
