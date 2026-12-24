@@ -27,7 +27,8 @@ jobs:
 
       - name: Lint, test and build like upstream CI
         run: >-
-          ./gradlew --continue :app:ktlintCheck :settings:ktlintCheck
+          ./gradlew "-Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g"
+          --continue :app:ktlintCheck :settings:ktlintCheck
           :app:testFullDebugUnitTest :settings:testDebugUnitTest
           :app:assembleFullDebug :app:lintFullRelease
           -Pversion.name=debug-${{ github.run_number }}-${GITHUB_SHA::7}
