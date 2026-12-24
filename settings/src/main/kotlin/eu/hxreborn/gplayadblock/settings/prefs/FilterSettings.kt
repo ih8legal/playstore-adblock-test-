@@ -101,7 +101,7 @@ enum class FilterSwitch(
     HIDE_AUDIOBOOK_PICKS(
         "hide_audiobook_picks",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.Card(88),
+        shelf = ShelfMatch.ServerLog("audiobook_samples_cluster", "audio_samples_cluster"),
     ),
     HIDE_CHALLENGES(
         "hide_challenges",
