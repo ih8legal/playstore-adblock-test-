@@ -3,6 +3,7 @@
 package eu.hxreborn.gplayadblock.settings.ui.component
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -62,6 +63,7 @@ fun BackButton(onBack: () -> Unit) {
 fun DetailScaffold(
     title: String,
     onBack: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
     content: @Composable (contentPadding: PaddingValues) -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -73,6 +75,7 @@ fun DetailScaffold(
             MediumFlexibleTopAppBar(
                 title = { Text(title) },
                 navigationIcon = { BackButton(onBack) },
+                actions = actions,
                 scrollBehavior = scrollBehavior,
             )
         },

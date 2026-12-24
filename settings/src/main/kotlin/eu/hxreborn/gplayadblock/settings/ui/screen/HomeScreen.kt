@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -58,6 +59,7 @@ fun HomeScreen(
     state: SettingsUiState.Ready,
     onOpenCategory: (FilterCategory) -> Unit,
     onOpenAppearance: () -> Unit,
+    onOpenModuleLog: () -> Unit,
     onOpenAbout: () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -142,7 +144,7 @@ fun HomeScreen(
             }
             item(key = "appearance", contentType = "category") {
                 NavigationRow(
-                    shape = shapeForPosition(2, 0),
+                    shape = shapeForPosition(3, 0),
                     icon = Icons.Outlined.Palette,
                     title = stringResource(R.string.appearance_title),
                     summary = appearanceSummary(state.appearance, launcherIconVisible),
@@ -150,9 +152,22 @@ fun HomeScreen(
                     modifier = Modifier.padding(horizontal = Tokens.ScreenMargin),
                 )
             }
+            item(key = "module_log", contentType = "category") {
+                NavigationRow(
+                    shape = shapeForPosition(3, 1),
+                    icon = Icons.Outlined.Terminal,
+                    title = stringResource(R.string.module_log_title),
+                    summary = stringResource(R.string.module_log_summary),
+                    onClick = onOpenModuleLog,
+                    modifier =
+                        Modifier
+                            .padding(horizontal = Tokens.ScreenMargin)
+                            .padding(top = Tokens.RowGap),
+                )
+            }
             item(key = "about", contentType = "category") {
                 NavigationRow(
-                    shape = shapeForPosition(2, 1),
+                    shape = shapeForPosition(3, 2),
                     icon = Icons.Outlined.Info,
                     title = stringResource(R.string.about_title),
                     summary = stringResource(R.string.about_summary),

@@ -31,6 +31,11 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_LIVE_OPS,
                         FilterSwitch.HIDE_PRE_REGISTRATION_GAMES,
                         FilterSwitch.HIDE_SEARCH_PROMOTIONS,
+                        -> {
+                            return@forEach
+                        }
+
+                        // The empty page loader needs the stream targets.
                         FilterSwitch.HIDE_SHORTS_AND_DRAMAS,
                         FilterSwitch.HIDE_DEVICE_DEALS,
                         FilterSwitch.HIDE_WEBCOMIC_PREVIEWS,
@@ -41,7 +46,7 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_CONTENT_FROM_APPS,
                         FilterSwitch.HIDE_AUDIOBOOK_PICKS,
                         -> {
-                            return@forEach
+                            add(SEARCH_ROOT)
                         }
 
                         FilterSwitch.SORT_SEARCH_RESULTS -> {

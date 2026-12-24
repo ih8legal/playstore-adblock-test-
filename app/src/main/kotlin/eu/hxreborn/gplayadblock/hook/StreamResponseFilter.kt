@@ -160,7 +160,8 @@ object StreamResponseFilter {
             val isUserFilter = { id: Any ->
                 id in shelfIds || classifier.isUserFilter(removableCasesById[id] ?: 0)
             }
-            if (rootChildIds.isNotEmpty() &&
+            if (!EmptyPageLoader.active &&
+                rootChildIds.isNotEmpty() &&
                 RemovableNodes.survivors(rootChildIds, removableIds, parentMap).isEmpty()
             ) {
                 // A page with no root child left makes the Apps tab say "No results found" and

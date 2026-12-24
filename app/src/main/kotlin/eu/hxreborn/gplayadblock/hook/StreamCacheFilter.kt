@@ -179,7 +179,8 @@ object StreamCacheFilter {
                 )
             val removable = removableCasesByKey.keys + shelfKeys
             var removableKeys = RemovableNodes.select(removable, parentMap)
-            if (rootList.isNotEmpty() &&
+            if (!EmptyPageLoader.active &&
+                rootList.isNotEmpty() &&
                 rootList.all { child -> child != null && keyFor(child) in removableKeys }
             ) {
                 // An empty first page makes the Apps tab show "No results found" instead of

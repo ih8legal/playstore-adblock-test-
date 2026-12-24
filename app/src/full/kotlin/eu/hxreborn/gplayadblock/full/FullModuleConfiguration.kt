@@ -14,6 +14,7 @@ import eu.hxreborn.gplayadblock.discovery.TargetCache
 import eu.hxreborn.gplayadblock.hook.AccountMenuFilter
 import eu.hxreborn.gplayadblock.hook.AiPlanFilter
 import eu.hxreborn.gplayadblock.hook.AutoUpdateCardFilter
+import eu.hxreborn.gplayadblock.hook.EmptyPageLoader
 import eu.hxreborn.gplayadblock.hook.ItemStatsRecorder
 import eu.hxreborn.gplayadblock.hook.ManageAppsFilter
 import eu.hxreborn.gplayadblock.hook.PersistentNavFilter
@@ -134,6 +135,7 @@ class FullModuleConfiguration(
         }
         if (contentPolicyCreated) installCrashRecorder(guard)
         if (groups.isEmpty()) return
+        Logger.info("filters on: ${settings.enabled.joinToString(" ") { it.key }}")
         val optionalTargets = optionalTargets(groups)
         optionalTargets.failures.forEach { (group, reason) ->
             Logger.warn("optional ${group.label} targets unresolved reason=$reason")
@@ -143,6 +145,7 @@ class FullModuleConfiguration(
                 "search scroll unresolved reason=$it",
             )
         }
+        optionalTargets.searchRoot?.let(::installEmptyPageLoader)
         val installed =
             groups
                 .filter {
@@ -169,6 +172,22 @@ class FullModuleConfiguration(
                     "requested=${groups.joinToString(",", "[", "]") { it.label }}",
             )
         })
+    }
+
+    private fun installEmptyPageLoader(root: SearchRootTargets) {
+        try {
+            EmptyPageLoader.install(
+                module,
+                root.snapshotConstructor.resolve(classLoader),
+                classLoader.loadClass(root.rootClassName),
+                root.loadNext.resolve(classLoader),
+            )
+            Logger.info("empty page loader installed")
+        } catch (exception: Exception) {
+            Logger.error("empty page loader unavailable, keeping a placeholder shelf", exception)
+        } catch (error: LinkageError) {
+            Logger.error("empty page loader unavailable, keeping a placeholder shelf", error)
+        }
     }
 
     private fun optionalTargets(groups: Set<OptionalGroup>): OptionalTargets {
