@@ -1,5 +1,6 @@
 package eu.hxreborn.gplayadblock.hook
 
+import eu.hxreborn.gplayadblock.BuildConfig
 import eu.hxreborn.gplayadblock.Logger
 import eu.hxreborn.gplayadblock.discovery.ResolvedTargets
 import io.github.libxposed.api.XposedInterface
@@ -62,7 +63,9 @@ object StreamResponseFilter {
         fun intercept(chain: XposedInterface.Chain): Any? {
             val replacement =
                 try {
-                    chain.getArg(0)?.let(transformer::transform)
+                    chain.getArg(0)?.let { response ->
+                        transformer.transform(response) { ShelfRecorder.pageOf(chain.thisObject) }
+                    }
                 } catch (exception: Exception) {
                     Logger.error(
                         "stream response filtering failed callback=$callbackName",
@@ -98,7 +101,10 @@ object StreamResponseFilter {
         private val nodeWrapperClass: Class<*> = nodeWrapperKindField.declaringClass
         private val rootWrapperClass: Class<*> = rootWrapperKindField.declaringClass
 
-        fun transform(response: Any): Any? {
+        fun transform(
+            response: Any,
+            page: () -> String,
+        ): Any? {
             val lists =
                 responseListFields.associateWith { field ->
                     field.get(response) as? List<*> ?: emptyList<Any>()
@@ -130,6 +136,15 @@ object StreamResponseFilter {
                 if (!classifier.isRemovable(case)) continue
                 val id = nodeIdField.get(wrapper) ?: continue
                 removableCasesById[id] = case
+            }
+            if (BuildConfig.DEBUG) {
+                val presentations = LinkedHashMap<Any, Any>()
+                for (wrapper in nodeWrappers) {
+                    val id = nodeIdField.get(wrapper) ?: continue
+                    val node = decodedNodes[wrapper] ?: continue
+                    presentations[id] = nodePresentationField.get(node) ?: continue
+                }
+                ShelfRecorder.record(page(), classifier, presentations, parents(decodedNodes))
             }
             if (removableCasesById.isEmpty() && presentationRewrites.isEmpty()) return null
 
@@ -165,8 +180,9 @@ object StreamResponseFilter {
                 RemovableNodes.survivors(rootChildIds, removableIds, parentMap).isEmpty()
             ) {
                 // A page with no root child left makes the Apps tab say "No results found" and
-                // never load more, so one root shelf the person filtered stays. It has to be a
-                // root child, or transformRoot would still drop it through an ancestor.
+                // never load more. Without EmptyPageLoader to ask for the next page, one root
+                // shelf the person filtered stays. It has to be a root child, or transformRoot
+                // would still drop it through an ancestor.
                 val rootChildSet = rootChildIds.toSet()
                 val keep =
                     RemovableNodes.topmost(

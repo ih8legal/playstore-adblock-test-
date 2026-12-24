@@ -67,6 +67,10 @@ class FullRemovalPolicy internal constructor(
     override fun isShelf(presentation: Any): Boolean =
         presentationKindField.getInt(presentation) == PresentationClassifier.CLUSTER_PRESENTATION
 
+    override fun kindOf(presentation: Any): String = sponsored.kindOf(presentation)
+
+    override fun describe(presentation: Any): String = sponsored.describe(presentation)
+
     override fun isUserFilter(case: Int): Boolean =
         isShelfCase(case) ||
             case == EDITORIAL_PROMOTION_CARD ||

@@ -1,5 +1,6 @@
 package eu.hxreborn.gplayadblock.hook
 
+import eu.hxreborn.gplayadblock.BuildConfig
 import eu.hxreborn.gplayadblock.Logger
 import eu.hxreborn.gplayadblock.discovery.HookGroup
 import eu.hxreborn.gplayadblock.discovery.ResolvedTargets
@@ -77,6 +78,7 @@ object StreamCacheFilter {
                         root = chain.getArg(positions.root),
                         rootChildren = chain.getArg(positions.rootChildren),
                         nodes = chain.getArg(positions.nodes),
+                        page = { "saved " + ShelfRecorder.page(chain.args) },
                     )
                 } catch (exception: Exception) {
                     Logger.error("stream cache filtering failed", exception)
@@ -112,6 +114,7 @@ object StreamCacheFilter {
             root: Any?,
             rootChildren: Any?,
             nodes: Any?,
+            page: () -> String,
         ): Replacement? {
             if (root == null || !nodeClass.isInstance(root)) return null
             val rootList = rootChildren as? List<*> ?: return null
@@ -154,6 +157,17 @@ object StreamCacheFilter {
                     }
                 }
             }
+            if (BuildConfig.DEBUG) {
+                val presentations = LinkedHashMap<String, Any>()
+                for ((key, record) in records) {
+                    presentations[key] = presentationAccessor.invoke(record.node) ?: continue
+                }
+                val children =
+                    records.mapValues { (_, record) ->
+                        RemovableNodes.Parent(record.childKeys, record.hasContinuation)
+                    }
+                ShelfRecorder.record(page(), classifier, presentations, children)
+            }
             val rootCase = presentationAccessor.invoke(root)?.let(classifier::classify) ?: 0
             if (classifier.isRemovable(rootCase)) {
                 Logger.warn(
@@ -184,7 +198,8 @@ object StreamCacheFilter {
                 rootList.all { child -> child != null && keyFor(child) in removableKeys }
             ) {
                 // An empty first page makes the Apps tab show "No results found" instead of
-                // fetching more, so one shelf the person filtered stays.
+                // fetching more. Without EmptyPageLoader to ask for the next page, one shelf the
+                // person filtered stays.
                 val isUserFilter = { key: String ->
                     key in shelfKeys || classifier.isUserFilter(removableCasesByKey[key] ?: 0)
                 }

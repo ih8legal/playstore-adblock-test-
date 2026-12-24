@@ -145,7 +145,9 @@ class FullModuleConfiguration(
                 "search scroll unresolved reason=$it",
             )
         }
-        optionalTargets.searchRoot?.let(::installEmptyPageLoader)
+        if (settings.enabled.any { it.shelf != null }) {
+            optionalTargets.searchRoot?.let(::installEmptyPageLoader)
+        }
         val installed =
             groups
                 .filter {
@@ -182,7 +184,6 @@ class FullModuleConfiguration(
                 classLoader.loadClass(root.rootClassName),
                 root.loadNext.resolve(classLoader),
             )
-            Logger.info("empty page loader installed")
         } catch (exception: Exception) {
             Logger.error("empty page loader unavailable, keeping a placeholder shelf", exception)
         } catch (error: LinkageError) {

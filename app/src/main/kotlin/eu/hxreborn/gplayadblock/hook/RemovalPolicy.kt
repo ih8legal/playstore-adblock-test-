@@ -16,6 +16,11 @@ interface RemovalPolicy {
     // Whether the presentation is a shelf, the only node a matched card takes with it.
     fun isShelf(presentation: Any): Boolean = false
 
+    // Debug builds only: the node type and its readable strings, for ShelfRecorder.
+    fun kindOf(presentation: Any): String = "?"
+
+    fun describe(presentation: Any): String = ""
+
     fun orderingContext(parent: Any): Any? = null
 
     fun strippedPresentation(

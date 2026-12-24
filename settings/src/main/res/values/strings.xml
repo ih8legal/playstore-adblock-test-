@@ -186,6 +186,16 @@
     <string name="hide_content_from_apps_summary">Removes the Content from your apps and Collections shelves</string>
     <string name="hide_audiobook_picks">Hide audiobook picks</string>
     <string name="hide_audiobook_picks_summary">Removes the new audiobook sample shelf</string>
+    <string name="hide_challenges">Hide challenges</string>
+    <string name="hide_challenges_summary">Removes the Challenges shelf from the You tab</string>
+    <string name="hide_game_streaks">Hide game streaks</string>
+    <string name="hide_game_streaks_summary">Removes the Build your streak shelf from the You tab</string>
+    <string name="hide_play_points_rewards">Hide Play Points rewards</string>
+    <string name="hide_play_points_rewards_summary">Removes the Win prizes and perks shelf from the You tab</string>
+    <string name="hide_recent_games">Hide recent games</string>
+    <string name="hide_recent_games_summary">Removes the Jump back in shelf from the You tab</string>
+    <string name="hide_review_requests">Hide review requests</string>
+    <string name="hide_review_requests_summary">Removes the Share your experience shelf from the You tab</string>
     <string name="sort_search_results">Sort search results</string>
     <string name="sort_search_results_summary">Adds a Sort chip to search results on phones</string>
     <string name="minimum_ratings_title">Minimum ratings for Highest rated</string>

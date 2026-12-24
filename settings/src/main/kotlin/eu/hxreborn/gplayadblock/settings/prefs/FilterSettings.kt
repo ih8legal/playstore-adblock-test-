@@ -103,6 +103,31 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Card(88),
     ),
+    HIDE_CHALLENGES(
+        "hide_challenges",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("challenge_cluster"),
+    ),
+    HIDE_GAME_STREAKS(
+        "hide_game_streaks",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("game_streaks_"),
+    ),
+    HIDE_PLAY_POINTS_REWARDS(
+        "hide_play_points_rewards",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("play_points_reward_cluster"),
+    ),
+    HIDE_RECENT_GAMES(
+        "hide_recent_games",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("apps_launcher_cluster_YOU_HOME"),
+    ),
+    HIDE_REVIEW_REQUESTS(
+        "hide_review_requests",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("contribution_hub_cluster"),
+    ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),

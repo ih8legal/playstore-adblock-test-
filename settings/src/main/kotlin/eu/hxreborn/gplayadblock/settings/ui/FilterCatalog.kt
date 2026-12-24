@@ -16,15 +16,18 @@ import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CircleNotifications
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Devices
+import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Loyalty
 import androidx.compose.material.icons.outlined.Movie
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.RateReview
+import androidx.compose.material.icons.outlined.Redeem
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Shield
@@ -35,6 +38,7 @@ import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material.icons.outlined.UpdateDisabled
 import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.outlined.VideogameAsset
 import androidx.compose.material.icons.outlined.ViewAgenda
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material.icons.outlined.Widgets
@@ -86,6 +90,11 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_SPORTS_SHELVES -> R.string.hide_sports_shelves
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> R.string.hide_content_from_apps
             FilterSwitch.HIDE_AUDIOBOOK_PICKS -> R.string.hide_audiobook_picks
+            FilterSwitch.HIDE_CHALLENGES -> R.string.hide_challenges
+            FilterSwitch.HIDE_GAME_STREAKS -> R.string.hide_game_streaks
+            FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> R.string.hide_play_points_rewards
+            FilterSwitch.HIDE_RECENT_GAMES -> R.string.hide_recent_games
+            FilterSwitch.HIDE_REVIEW_REQUESTS -> R.string.hide_review_requests
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -162,6 +171,26 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_AUDIOBOOK_PICKS -> {
                 R.string.hide_audiobook_picks_summary
+            }
+
+            FilterSwitch.HIDE_CHALLENGES -> {
+                R.string.hide_challenges_summary
+            }
+
+            FilterSwitch.HIDE_GAME_STREAKS -> {
+                R.string.hide_game_streaks_summary
+            }
+
+            FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> {
+                R.string.hide_play_points_rewards_summary
+            }
+
+            FilterSwitch.HIDE_RECENT_GAMES -> {
+                R.string.hide_recent_games_summary
+            }
+
+            FilterSwitch.HIDE_REVIEW_REQUESTS -> {
+                R.string.hide_review_requests_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -265,6 +294,11 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_SPORTS_SHELVES -> Icons.Outlined.SportsBasketball
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> Icons.Outlined.Widgets
             FilterSwitch.HIDE_AUDIOBOOK_PICKS -> Icons.Outlined.Headphones
+            FilterSwitch.HIDE_CHALLENGES -> Icons.Outlined.EmojiEvents
+            FilterSwitch.HIDE_GAME_STREAKS -> Icons.Outlined.LocalFireDepartment
+            FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> Icons.Outlined.Redeem
+            FilterSwitch.HIDE_RECENT_GAMES -> Icons.Outlined.VideogameAsset
+            FilterSwitch.HIDE_REVIEW_REQUESTS -> Icons.Outlined.RateReview
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
@@ -286,6 +320,20 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_YOU_TAB -> Icons.Outlined.Person
             FilterSwitch.MINIMAL_SEARCH_HOME -> Icons.Outlined.SearchOff
             FilterSwitch.BLOCK_STORE_SELF_UPDATES -> Icons.Outlined.UpdateDisabled
+        }
+
+/** The tab a shelf filter is listed under. */
+internal val FilterSwitch.shelfTab: StartTab
+    get() =
+        when (this) {
+            FilterSwitch.HIDE_CHALLENGES,
+            FilterSwitch.HIDE_GAME_STREAKS,
+            FilterSwitch.HIDE_PLAY_POINTS_REWARDS,
+            FilterSwitch.HIDE_RECENT_GAMES,
+            FilterSwitch.HIDE_REVIEW_REQUESTS,
+            -> StartTab.YOU
+
+            else -> StartTab.APPS
         }
 
 internal val StartTab.labelRes: Int

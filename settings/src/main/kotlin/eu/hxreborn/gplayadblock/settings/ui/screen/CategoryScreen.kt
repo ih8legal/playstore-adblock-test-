@@ -53,6 +53,7 @@ import eu.hxreborn.gplayadblock.settings.ui.component.SwitchRow
 import eu.hxreborn.gplayadblock.settings.ui.component.centeredContentWidth
 import eu.hxreborn.gplayadblock.settings.ui.icon
 import eu.hxreborn.gplayadblock.settings.ui.labelRes
+import eu.hxreborn.gplayadblock.settings.ui.shelfTab
 import eu.hxreborn.gplayadblock.settings.ui.summaryRes
 import eu.hxreborn.gplayadblock.settings.ui.theme.Tokens
 import eu.hxreborn.gplayadblock.settings.ui.titleRes
@@ -92,11 +93,11 @@ fun CategoryScreen(
                     generalFilters.map { filter -> switchRow(filter, settings, onFilterChange) },
                 modifier = Modifier.padding(top = Tokens.ScreenMargin),
             )
-            if (shelfFilters.isNotEmpty()) {
-                SectionHeader(stringResource(R.string.section_apps_page))
+            shelfFilters.groupBy { it.shelfTab }.forEach { (tab, tabFilters) ->
+                SectionHeader(stringResource(tab.labelRes))
                 RowGroup(
                     rows =
-                        shelfFilters.map { filter -> switchRow(filter, settings, onFilterChange) },
+                        tabFilters.map { filter -> switchRow(filter, settings, onFilterChange) },
                 )
             }
             if (showSearchSortOptions) {

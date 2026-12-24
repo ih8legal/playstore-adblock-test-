@@ -36,6 +36,53 @@ class PresentationClassifier(
         return result
     }
 
+    override fun kindOf(presentation: Any): String {
+        val kind = presentationKindField.getInt(presentation)
+        val payload = presentationPayloadField.get(presentation)
+        return when {
+            kind == CLUSTER_PRESENTATION && clusterCaseField.declaringClass.isInstance(payload) -> {
+                "cluster${clusterCaseField.getInt(payload)}"
+            }
+
+            kind == CARD_PRESENTATION && cardKindField.declaringClass.isInstance(payload) -> {
+                "card${cardKindField.getInt(payload)}"
+            }
+
+            else -> {
+                "kind$kind"
+            }
+        }
+    }
+
+    override fun describe(presentation: Any): String {
+        val payload = presentationPayloadField.get(presentation) ?: return ""
+        if (clusterCaseField.declaringClass.isInstance(payload)) {
+            val logs = clusterServerLogsField.get(payload)
+            val tags = logs?.let { byteStringToByteArrayMethod.invoke(it) as? ByteArray }
+            val text = protoBytes(clusterPayloadField.get(payload))
+            return "tags=${strings(tags)} text=${strings(text)}"
+        }
+        if (cardKindField.declaringClass.isInstance(payload)) {
+            return "text=${strings(protoBytes(cardPayloadField.get(payload)))}"
+        }
+        return ""
+    }
+
+    private fun protoBytes(value: Any?): ByteArray? =
+        value
+            ?.takeIf { protobufToByteArrayMethod.declaringClass.isInstance(it) }
+            ?.let { protobufToByteArrayMethod.invoke(it) as? ByteArray }
+
+    private fun strings(bytes: ByteArray?): List<String> =
+        PRINTABLE
+            .findAll(String(bytes ?: ByteArray(0), Charsets.ISO_8859_1))
+            .map { it.value }
+            .filterNot { "http" in it || "ecp=" in it }
+            .distinct()
+            .take(MAX_STRINGS)
+            .map { it.take(MAX_STRING) }
+            .toList()
+
     fun isAd(case: Int): Boolean =
         case in AD_CLUSTER_CASES ||
             case == GENERIC_AD_CARD ||
@@ -134,6 +181,9 @@ class PresentationClassifier(
                 adPresenceField = targets.adPresenceField.resolve(classLoader),
             )
 
+        private val PRINTABLE = Regex("[ -~]{4,}")
+        private const val MAX_STRINGS = 5
+        private const val MAX_STRING = 90
         val AD_CLUSTER_CASES = setOf(69, 85, 86, 224)
         const val CLUSTER_PRESENTATION = 1
         const val CARD_PRESENTATION = 2
