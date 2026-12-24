@@ -77,6 +77,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_DEVICE_DEALS -> R.string.hide_device_deals
             FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> R.string.hide_webcomic_previews
             FilterSwitch.HIDE_MANGA_PREVIEWS -> R.string.hide_manga_previews
+            FilterSwitch.HIDE_EVENTS -> R.string.hide_events
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -133,6 +134,10 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_MANGA_PREVIEWS -> {
                 R.string.hide_manga_previews_summary
+            }
+
+            FilterSwitch.HIDE_EVENTS -> {
+                R.string.hide_events_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -231,6 +236,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_DEVICE_DEALS -> Icons.Outlined.LocalOffer
             FilterSwitch.HIDE_WEBCOMIC_PREVIEWS -> Icons.Outlined.Brush
             FilterSwitch.HIDE_MANGA_PREVIEWS -> Icons.Outlined.AutoStories
+            FilterSwitch.HIDE_EVENTS -> Icons.Outlined.Event
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
