@@ -40,8 +40,6 @@ sealed interface ShelfMatch {
     ) : ShelfMatch {
         constructor(vararg markers: String) : this(markers.toSet())
     }
-        val marker: String,
-    ) : ShelfMatch
 
     /** Any shelf holding cards of the given kind; the shelf goes with the card. */
     data class Card(
