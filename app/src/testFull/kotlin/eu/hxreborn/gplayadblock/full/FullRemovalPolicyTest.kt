@@ -163,6 +163,103 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `a row of promo banners is removed only when the editorial filter is on`() {
+        val on = policy(hideLiveOps = true)
+        val rows =
+            listOf(
+                "mc_games_cmp_winter_holiday_2026_fcc_in_baselist_fcc",
+                "mc_books_global__best_of_2026_on_base_list_fcc",
+                "gamer_profile_generated_avatars_engagement_cluster",
+            )
+        for (tag in rows) {
+            val row = cluster(MULTI_CONTENT_CLUSTER, serverLogs = tag)
+            assertFalse(policy().isRemovable(policy().classify(row)))
+            assertEquals(FullRemovalPolicy.EDITORIAL_PROMOTION_CLUSTER, on.classify(row))
+            assertTrue(on.isUserFilter(on.classify(row)))
+        }
+        val games = cluster(MULTI_CONTENT_CLUSTER, serverLogs = "recommended_for_you_GAME")
+        assertFalse(on.isRemovable(on.classify(games)))
+    }
+
+    @Test
+    fun `each shelf switch hides its own shelves and no other`() {
+        val served =
+            mapOf(
+                FilterSwitch.HIDE_MOVIES_AND_TV to
+                    listOf(
+                        "media_and_entertainment_engagement_content_cluster",
+                        "media_and_entertainment_multi_content_cluster",
+                    ),
+                FilterSwitch.HIDE_CONTENT_FROM_APPS to
+                    listOf(
+                        "cubes_engage_content_cluster_id",
+                        "engage_sdk_content_async_wrapper_cluster_id_you_home",
+                        "engage_sdk_content_populated_cluster_id_you_home",
+                    ),
+                FilterSwitch.HIDE_AUDIOBOOK_PICKS to
+                    listOf(
+                        "audiobook_samples_cluster",
+                        "audio_samples_cluster",
+                        "promotion_books_deals_genre_filtered",
+                        "promotion_audiobook_deals_genre_filtered",
+                        "promotion_books_global__our_favorite_picks_collection",
+                        "promotion_audiobooks_global__our_favorite_listens_collection",
+                    ),
+                FilterSwitch.HIDE_PLAY_PASS_PROMO to
+                    listOf("play_pass_ipd_cluster_APPLICATION", "play_pass_ipd_cluster_GAME"),
+                FilterSwitch.HIDE_INTEREST_SURVEY to
+                    listOf("interest_picker_trusted_genome_taxonomy_APPLICATION"),
+                FilterSwitch.HIDE_GAMES_HIGHLIGHTS to listOf("now_cluster_GAME"),
+                FilterSwitch.HIDE_CONTINUE_PLAYING to listOf("apps_launcher_cluster_GAMES_HOME"),
+                FilterSwitch.HIDE_PC_GAMES to
+                    listOf("pc_games_rfy_cluster", "battlestar_game_promo"),
+                FilterSwitch.HIDE_OPEN_BETA_GAMES to listOf("promotion_30029b2_earlyaccessgames"),
+                FilterSwitch.HIDE_CHALLENGES to listOf("challenge_cluster"),
+                FilterSwitch.HIDE_GAME_STREAKS to listOf("game_streaks_enrolled"),
+                FilterSwitch.HIDE_PLAY_POINTS_REWARDS to
+                    listOf("play_points_reward_cluster", "you_tab_spend_points_play_credit"),
+                FilterSwitch.HIDE_RECENT_GAMES to
+                    listOf(
+                        "apps_launcher_cluster_YOU_HOME",
+                        "games_engagement_app_header_com.example.game",
+                        "games_engagement_thumb_time_com.example.game",
+                        "games_engagement_see_more_com.example.game",
+                        "game_hub_achievement_cluster_com.example.game",
+                        "game_hub_post_replies_cluster_com.example.game",
+                    ),
+                FilterSwitch.HIDE_REVIEW_REQUESTS to
+                    listOf("contribution_hub_cluster", "apps_ratings_and_reviews_APPLICATION"),
+                FilterSwitch.HIDE_ACHIEVEMENTS to listOf("top_upcoming_achievements_cluster"),
+                FilterSwitch.HIDE_GAME_STATS to listOf("thumb_time_compact_cluster"),
+                FilterSwitch.HIDE_FOLLOW_SUGGESTIONS to
+                    listOf("gamer_profile_follow_suggestions_cluster"),
+                FilterSwitch.HIDE_RECENTLY_INSTALLED to
+                    listOf("recently_installed_apps_cluster_com.example.game"),
+                FilterSwitch.HIDE_WISHLIST to
+                    listOf("user_wishlist_async_refresh", "user_wishlisted_you_home"),
+                FilterSwitch.HIDE_INSTANT_GAMES to listOf("mini_games"),
+            )
+        val lists =
+            listOf(
+                "recommended_for_you_APPLICATION",
+                "recommended_for_you_GAME",
+                "recommended_for_you_HOME_PREMIUM_GAME",
+                "recommended_for_you_recs_topic_ouBJ7RBobRE_RECOMMENDED_IN_TOPIC",
+                "promotion_3000791_new_releases_games",
+                "promotion_ebook_new_releases",
+                "price_drops_for_you",
+            )
+        for ((switch, own) in served) {
+            val on = policy(shelfMarkers = (switch.shelf as ShelfMatch.ServerLog).markers)
+            for (tag in lists + served.values.flatten()) {
+                val shelf = cluster(MULTI_CONTENT_CLUSTER, serverLogs = tag)
+                val removed = on.isRemovable(on.classify(shelf))
+                assertEquals("$switch and $tag", tag in own, removed)
+            }
+        }
+    }
+
+    @Test
     fun `a pre-registration shelf is removed only when its filter is on`() {
         val presentation = cluster(2, serverLogs = "promotion_3000000d51_pre_registration_games")
         val searchOnly = policy(hideSearchPromotions = true)

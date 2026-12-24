@@ -9,23 +9,34 @@ import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.BarChart
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Brush
 import androidx.compose.material.icons.outlined.CallToAction
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.CircleNotifications
+import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.CreditCard
 import androidx.compose.material.icons.outlined.Devices
 import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material.icons.outlined.Event
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.InstallMobile
+import androidx.compose.material.icons.outlined.Interests
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.LocalOffer
 import androidx.compose.material.icons.outlined.Loyalty
+import androidx.compose.material.icons.outlined.MilitaryTech
+import androidx.compose.material.icons.outlined.MoneyOff
 import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.PersonAdd
+import androidx.compose.material.icons.outlined.PlayCircle
 import androidx.compose.material.icons.outlined.RateReview
 import androidx.compose.material.icons.outlined.Redeem
 import androidx.compose.material.icons.outlined.Science
@@ -40,6 +51,7 @@ import androidx.compose.material.icons.outlined.UpdateDisabled
 import androidx.compose.material.icons.outlined.VideoLibrary
 import androidx.compose.material.icons.outlined.VideogameAsset
 import androidx.compose.material.icons.outlined.ViewAgenda
+import androidx.compose.material.icons.outlined.ViewCarousel
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -95,6 +107,18 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> R.string.hide_play_points_rewards
             FilterSwitch.HIDE_RECENT_GAMES -> R.string.hide_recent_games
             FilterSwitch.HIDE_REVIEW_REQUESTS -> R.string.hide_review_requests
+            FilterSwitch.HIDE_PLAY_PASS_PROMO -> R.string.hide_play_pass_promo
+            FilterSwitch.HIDE_INTEREST_SURVEY -> R.string.hide_interest_survey
+            FilterSwitch.HIDE_GAMES_HIGHLIGHTS -> R.string.hide_games_highlights
+            FilterSwitch.HIDE_CONTINUE_PLAYING -> R.string.hide_continue_playing
+            FilterSwitch.HIDE_PC_GAMES -> R.string.hide_pc_games
+            FilterSwitch.HIDE_OPEN_BETA_GAMES -> R.string.hide_open_beta_games
+            FilterSwitch.HIDE_ACHIEVEMENTS -> R.string.hide_achievements
+            FilterSwitch.HIDE_GAME_STATS -> R.string.hide_game_stats
+            FilterSwitch.HIDE_FOLLOW_SUGGESTIONS -> R.string.hide_follow_suggestions
+            FilterSwitch.HIDE_RECENTLY_INSTALLED -> R.string.hide_recently_installed
+            FilterSwitch.HIDE_WISHLIST -> R.string.hide_wishlist
+            FilterSwitch.HIDE_INSTANT_GAMES -> R.string.hide_instant_games
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -191,6 +215,54 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_REVIEW_REQUESTS -> {
                 R.string.hide_review_requests_summary
+            }
+
+            FilterSwitch.HIDE_PLAY_PASS_PROMO -> {
+                R.string.hide_play_pass_promo_summary
+            }
+
+            FilterSwitch.HIDE_INTEREST_SURVEY -> {
+                R.string.hide_interest_survey_summary
+            }
+
+            FilterSwitch.HIDE_GAMES_HIGHLIGHTS -> {
+                R.string.hide_games_highlights_summary
+            }
+
+            FilterSwitch.HIDE_CONTINUE_PLAYING -> {
+                R.string.hide_continue_playing_summary
+            }
+
+            FilterSwitch.HIDE_PC_GAMES -> {
+                R.string.hide_pc_games_summary
+            }
+
+            FilterSwitch.HIDE_OPEN_BETA_GAMES -> {
+                R.string.hide_open_beta_games_summary
+            }
+
+            FilterSwitch.HIDE_ACHIEVEMENTS -> {
+                R.string.hide_achievements_summary
+            }
+
+            FilterSwitch.HIDE_GAME_STATS -> {
+                R.string.hide_game_stats_summary
+            }
+
+            FilterSwitch.HIDE_FOLLOW_SUGGESTIONS -> {
+                R.string.hide_follow_suggestions_summary
+            }
+
+            FilterSwitch.HIDE_RECENTLY_INSTALLED -> {
+                R.string.hide_recently_installed_summary
+            }
+
+            FilterSwitch.HIDE_WISHLIST -> {
+                R.string.hide_wishlist_summary
+            }
+
+            FilterSwitch.HIDE_INSTANT_GAMES -> {
+                R.string.hide_instant_games_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -299,6 +371,18 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> Icons.Outlined.Redeem
             FilterSwitch.HIDE_RECENT_GAMES -> Icons.Outlined.VideogameAsset
             FilterSwitch.HIDE_REVIEW_REQUESTS -> Icons.Outlined.RateReview
+            FilterSwitch.HIDE_PLAY_PASS_PROMO -> Icons.Outlined.MoneyOff
+            FilterSwitch.HIDE_INTEREST_SURVEY -> Icons.Outlined.Interests
+            FilterSwitch.HIDE_GAMES_HIGHLIGHTS -> Icons.Outlined.ViewCarousel
+            FilterSwitch.HIDE_CONTINUE_PLAYING -> Icons.Outlined.PlayCircle
+            FilterSwitch.HIDE_PC_GAMES -> Icons.Outlined.Computer
+            FilterSwitch.HIDE_OPEN_BETA_GAMES -> Icons.Outlined.NewReleases
+            FilterSwitch.HIDE_ACHIEVEMENTS -> Icons.Outlined.MilitaryTech
+            FilterSwitch.HIDE_GAME_STATS -> Icons.Outlined.BarChart
+            FilterSwitch.HIDE_FOLLOW_SUGGESTIONS -> Icons.Outlined.PersonAdd
+            FilterSwitch.HIDE_RECENTLY_INSTALLED -> Icons.Outlined.InstallMobile
+            FilterSwitch.HIDE_WISHLIST -> Icons.Outlined.FavoriteBorder
+            FilterSwitch.HIDE_INSTANT_GAMES -> Icons.Outlined.Bolt
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune
@@ -326,11 +410,23 @@ internal val FilterSwitch.icon: ImageVector
 internal val FilterSwitch.shelfTab: StartTab
     get() =
         when (this) {
+            FilterSwitch.HIDE_GAMES_HIGHLIGHTS,
+            FilterSwitch.HIDE_CONTINUE_PLAYING,
+            FilterSwitch.HIDE_PC_GAMES,
+            FilterSwitch.HIDE_OPEN_BETA_GAMES,
+            -> StartTab.GAMES
+
             FilterSwitch.HIDE_CHALLENGES,
             FilterSwitch.HIDE_GAME_STREAKS,
             FilterSwitch.HIDE_PLAY_POINTS_REWARDS,
             FilterSwitch.HIDE_RECENT_GAMES,
             FilterSwitch.HIDE_REVIEW_REQUESTS,
+            FilterSwitch.HIDE_ACHIEVEMENTS,
+            FilterSwitch.HIDE_GAME_STATS,
+            FilterSwitch.HIDE_FOLLOW_SUGGESTIONS,
+            FilterSwitch.HIDE_RECENTLY_INSTALLED,
+            FilterSwitch.HIDE_WISHLIST,
+            FilterSwitch.HIDE_INSTANT_GAMES,
             -> StartTab.YOU
 
             else -> StartTab.APPS

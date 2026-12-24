@@ -78,7 +78,6 @@ object StreamCacheFilter {
                         root = chain.getArg(positions.root),
                         rootChildren = chain.getArg(positions.rootChildren),
                         nodes = chain.getArg(positions.nodes),
-                        page = { "saved " + ShelfRecorder.page(chain.args) },
                     )
                 } catch (exception: Exception) {
                     Logger.error("stream cache filtering failed", exception)
@@ -114,7 +113,6 @@ object StreamCacheFilter {
             root: Any?,
             rootChildren: Any?,
             nodes: Any?,
-            page: () -> String,
         ): Replacement? {
             if (root == null || !nodeClass.isInstance(root)) return null
             val rootList = rootChildren as? List<*> ?: return null
@@ -166,7 +164,7 @@ object StreamCacheFilter {
                     records.mapValues { (_, record) ->
                         RemovableNodes.Parent(record.childKeys, record.hasContinuation)
                     }
-                ShelfRecorder.record(page(), classifier, presentations, children)
+                ShelfRecorder.record(classifier, presentations, children)
             }
             val rootCase = presentationAccessor.invoke(root)?.let(classifier::classify) ?: 0
             if (classifier.isRemovable(rootCase)) {

@@ -51,6 +51,18 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_PLAY_POINTS_REWARDS,
                         FilterSwitch.HIDE_RECENT_GAMES,
                         FilterSwitch.HIDE_REVIEW_REQUESTS,
+                        FilterSwitch.HIDE_PLAY_PASS_PROMO,
+                        FilterSwitch.HIDE_INTEREST_SURVEY,
+                        FilterSwitch.HIDE_GAMES_HIGHLIGHTS,
+                        FilterSwitch.HIDE_CONTINUE_PLAYING,
+                        FilterSwitch.HIDE_PC_GAMES,
+                        FilterSwitch.HIDE_OPEN_BETA_GAMES,
+                        FilterSwitch.HIDE_ACHIEVEMENTS,
+                        FilterSwitch.HIDE_GAME_STATS,
+                        FilterSwitch.HIDE_FOLLOW_SUGGESTIONS,
+                        FilterSwitch.HIDE_RECENTLY_INSTALLED,
+                        FilterSwitch.HIDE_WISHLIST,
+                        FilterSwitch.HIDE_INSTANT_GAMES,
                         -> {
                             return@forEach
                         }

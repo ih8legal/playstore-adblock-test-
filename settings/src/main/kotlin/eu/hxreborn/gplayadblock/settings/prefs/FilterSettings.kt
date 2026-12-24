@@ -86,7 +86,11 @@ enum class FilterSwitch(
     HIDE_MOVIES_AND_TV(
         "hide_movies_and_tv",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.Cluster(106),
+        shelf =
+            ShelfMatch.ServerLog(
+                "media_and_entertainment_engagement_content_cluster",
+                "media_and_entertainment_multi_content_cluster",
+            ),
     ),
     HIDE_SPORTS_SHELVES(
         "hide_sports_shelves",
@@ -96,12 +100,50 @@ enum class FilterSwitch(
     HIDE_CONTENT_FROM_APPS(
         "hide_content_from_apps",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.Cluster(145),
+        shelf = ShelfMatch.ServerLog("cubes_engage_content_cluster", "engage_sdk_content_"),
     ),
     HIDE_AUDIOBOOK_PICKS(
         "hide_audiobook_picks",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.ServerLog("audiobook_samples_cluster", "audio_samples_cluster"),
+        // The Apps tab serves its book shelves as promotion_<collection>_genre_filtered.
+        shelf =
+            ShelfMatch.ServerLog(
+                "audiobook_samples_cluster",
+                "audio_samples_cluster",
+                "_genre_filtered",
+                "our_favorite_picks_collection",
+                "our_favorite_listens_collection",
+            ),
+    ),
+    HIDE_PLAY_PASS_PROMO(
+        "hide_play_pass_promo",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("play_pass_ipd_cluster"),
+    ),
+    HIDE_INTEREST_SURVEY(
+        "hide_interest_survey",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("interest_picker_"),
+    ),
+    HIDE_GAMES_HIGHLIGHTS(
+        "hide_games_highlights",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("now_cluster_GAME"),
+    ),
+    HIDE_CONTINUE_PLAYING(
+        "hide_continue_playing",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("apps_launcher_cluster_GAMES_HOME"),
+    ),
+    HIDE_PC_GAMES(
+        "hide_pc_games",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("pc_games_rfy_cluster", "battlestar_game_promo"),
+    ),
+    HIDE_OPEN_BETA_GAMES(
+        "hide_open_beta_games",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("earlyaccessgames"),
     ),
     HIDE_CHALLENGES(
         "hide_challenges",
@@ -116,17 +158,54 @@ enum class FilterSwitch(
     HIDE_PLAY_POINTS_REWARDS(
         "hide_play_points_rewards",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.ServerLog("play_points_reward_cluster"),
+        shelf = ShelfMatch.ServerLog("play_points_reward_cluster", "you_tab_spend_points"),
     ),
     HIDE_RECENT_GAMES(
         "hide_recent_games",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.ServerLog("apps_launcher_cluster_YOU_HOME"),
+        // The last played game is a block of five shelves tagged with its package name.
+        shelf =
+            ShelfMatch.ServerLog(
+                "apps_launcher_cluster_YOU_HOME",
+                "games_engagement_",
+                "game_hub_achievement_cluster",
+                "game_hub_post_replies_cluster",
+            ),
     ),
     HIDE_REVIEW_REQUESTS(
         "hide_review_requests",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.ServerLog("contribution_hub_cluster"),
+        shelf = ShelfMatch.ServerLog("contribution_hub_cluster", "apps_ratings_and_reviews_"),
+    ),
+    HIDE_ACHIEVEMENTS(
+        "hide_achievements",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("top_upcoming_achievements_cluster"),
+    ),
+    HIDE_GAME_STATS(
+        "hide_game_stats",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("thumb_time_compact_cluster"),
+    ),
+    HIDE_FOLLOW_SUGGESTIONS(
+        "hide_follow_suggestions",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("gamer_profile_follow_suggestions_cluster"),
+    ),
+    HIDE_RECENTLY_INSTALLED(
+        "hide_recently_installed",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("recently_installed_apps_cluster"),
+    ),
+    HIDE_WISHLIST(
+        "hide_wishlist",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("user_wishlist_async_refresh", "user_wishlisted_you_home"),
+    ),
+    HIDE_INSTANT_GAMES(
+        "hide_instant_games",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("mini_games"),
     ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),

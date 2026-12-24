@@ -59,6 +59,7 @@ class FullRemovalPolicy internal constructor(
         sponsored.isRemovable(case) ||
             isShelfCase(case) ||
             case == EDITORIAL_PROMOTION_CARD ||
+            case == EDITORIAL_PROMOTION_CLUSTER ||
             case == PRE_REGISTRATION_GAMES_CLUSTER ||
             case == SEARCH_PROMOTION_CLUSTER
 
@@ -74,12 +75,14 @@ class FullRemovalPolicy internal constructor(
     override fun isUserFilter(case: Int): Boolean =
         isShelfCase(case) ||
             case == EDITORIAL_PROMOTION_CARD ||
+            case == EDITORIAL_PROMOTION_CLUSTER ||
             case == PRE_REGISTRATION_GAMES_CLUSTER ||
             case == SEARCH_PROMOTION_CLUSTER
 
     override fun caseName(case: Int): String =
         when (case) {
             EDITORIAL_PROMOTION_CARD -> "card:editorialPromotion"
+            EDITORIAL_PROMOTION_CLUSTER -> "cluster:editorialPromotion"
             PRE_REGISTRATION_GAMES_CLUSTER -> "cluster:preRegistrationGames"
             SEARCH_PROMOTION_CLUSTER -> "cluster:searchPromotion"
             in clusterSentinels -> "shelf:cluster${SHELF_CLUSTER_BASE - case}"
@@ -195,7 +198,8 @@ class FullRemovalPolicy internal constructor(
 
             PresentationClassifier.CLUSTER_PRESENTATION -> {
                 shelfClusterCase(presentation)
-                    ?: if (hidePreRegistrationGames ||
+                    ?: if (hideLiveOps ||
+                        hidePreRegistrationGames ||
                         hideSearchPromotions ||
                         markerShelves.isNotEmpty()
                     ) {
@@ -252,6 +256,10 @@ class FullRemovalPolicy internal constructor(
                 PRE_REGISTRATION_GAMES_CLUSTER
             }
 
+            hideLiveOps && EDITORIAL_SHELF_MARKERS.any { bytes.containsSubsequence(it) } -> {
+                EDITORIAL_PROMOTION_CLUSTER
+            }
+
             else -> {
                 markerShelves.firstOrNull { bytes.containsSubsequence(it.bytes) }?.sentinel
             }
@@ -268,6 +276,7 @@ class FullRemovalPolicy internal constructor(
         const val EDITORIAL_PROMOTION_CARD = -4
         const val PRE_REGISTRATION_GAMES_CLUSTER = -5
         const val SEARCH_PROMOTION_CLUSTER = -6
+        const val EDITORIAL_PROMOTION_CLUSTER = -7
         const val SHELF_CLUSTER_BASE = -1000
         const val SHELF_MARKER_BASE = -1_000_000
         const val SHELF_CARD_BASE = -2000
@@ -276,6 +285,11 @@ class FullRemovalPolicy internal constructor(
         val LIVE_OP_DETAILS_MARKER = "apps/liveOpDetails".toByteArray(Charsets.US_ASCII)
         val EDITORIAL_PAGE_MARKER =
             "browseEditorialContentPage?id=apps_mc_".toByteArray(Charsets.US_ASCII)
+
+        // Promo banner rows on Games and Books (mc_<campaign>_fcc) and the avatar banner on You.
+        val EDITORIAL_SHELF_MARKERS =
+            listOf("_fcc", "gamer_profile_generated_avatars")
+                .map { it.toByteArray(Charsets.US_ASCII) }
         val PRE_REGISTRATION_MARKER = "pre_registration_games".toByteArray(Charsets.US_ASCII)
         val SEARCH_PROMOTION_MARKER =
             "search_quality_cluster_COLLAPSED_DEV_SUCCESS_CLUSTER".toByteArray(Charsets.US_ASCII)

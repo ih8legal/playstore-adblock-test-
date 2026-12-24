@@ -63,9 +63,7 @@ object StreamResponseFilter {
         fun intercept(chain: XposedInterface.Chain): Any? {
             val replacement =
                 try {
-                    chain.getArg(0)?.let { response ->
-                        transformer.transform(response) { ShelfRecorder.pageOf(chain.thisObject) }
-                    }
+                    chain.getArg(0)?.let(transformer::transform)
                 } catch (exception: Exception) {
                     Logger.error(
                         "stream response filtering failed callback=$callbackName",
@@ -101,10 +99,7 @@ object StreamResponseFilter {
         private val nodeWrapperClass: Class<*> = nodeWrapperKindField.declaringClass
         private val rootWrapperClass: Class<*> = rootWrapperKindField.declaringClass
 
-        fun transform(
-            response: Any,
-            page: () -> String,
-        ): Any? {
+        fun transform(response: Any): Any? {
             val lists =
                 responseListFields.associateWith { field ->
                     field.get(response) as? List<*> ?: emptyList<Any>()
@@ -144,7 +139,7 @@ object StreamResponseFilter {
                     val node = decodedNodes[wrapper] ?: continue
                     presentations[id] = nodePresentationField.get(node) ?: continue
                 }
-                ShelfRecorder.record(page(), classifier, presentations, parents(decodedNodes))
+                ShelfRecorder.record(classifier, presentations, parents(decodedNodes))
             }
             if (removableCasesById.isEmpty() && presentationRewrites.isEmpty()) return null
 
