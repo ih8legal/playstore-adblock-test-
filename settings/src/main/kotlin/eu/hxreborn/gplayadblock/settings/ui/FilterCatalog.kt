@@ -27,6 +27,7 @@ import androidx.compose.material.icons.outlined.RateReview
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.SportsBasketball
 import androidx.compose.material.icons.outlined.SportsEsports
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.Tune
@@ -80,6 +81,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_MANGA_PREVIEWS -> R.string.hide_manga_previews
             FilterSwitch.HIDE_EVENTS -> R.string.hide_events
             FilterSwitch.HIDE_MOVIES_AND_TV -> R.string.hide_movies_and_tv
+            FilterSwitch.HIDE_SPORTS_SHELVES -> R.string.hide_sports_shelves
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> R.string.suppress_notification_badge
             FilterSwitch.HIDE_HELP -> R.string.hide_help
             FilterSwitch.HIDE_PERSONALIZATION -> R.string.hide_personalization
@@ -144,6 +146,10 @@ internal val FilterSwitch.summaryRes: Int
 
             FilterSwitch.HIDE_MOVIES_AND_TV -> {
                 R.string.hide_movies_and_tv_summary
+            }
+
+            FilterSwitch.HIDE_SPORTS_SHELVES -> {
+                R.string.hide_sports_shelves_summary
             }
 
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> {
@@ -244,6 +250,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_MANGA_PREVIEWS -> Icons.Outlined.AutoStories
             FilterSwitch.HIDE_EVENTS -> Icons.Outlined.Event
             FilterSwitch.HIDE_MOVIES_AND_TV -> Icons.Outlined.Movie
+            FilterSwitch.HIDE_SPORTS_SHELVES -> Icons.Outlined.SportsBasketball
             FilterSwitch.SUPPRESS_NOTIFICATION_BADGE -> Icons.Outlined.CircleNotifications
             FilterSwitch.HIDE_HELP -> Icons.AutoMirrored.Outlined.Help
             FilterSwitch.HIDE_PERSONALIZATION -> Icons.Outlined.Tune

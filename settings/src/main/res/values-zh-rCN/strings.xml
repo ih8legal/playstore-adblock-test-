@@ -167,6 +167,8 @@
     <string name="hide_events_summary">移除“正在进行的活动”和“你可能喜欢的活动”栏目</string>
     <string name="hide_movies_and_tv">隐藏电影和电视推荐</string>
     <string name="hide_movies_and_tv_summary">移除电影和电视推荐栏目</string>
+    <string name="hide_sports_shelves">隐藏体育栏目</string>
+    <string name="hide_sports_shelves_summary">移除 NFL、NBA 等比赛的“在哪观看”栏目</string>
     <string name="sort_search_results">开启搜索结果排序</string>
     <string name="sort_search_results_summary">手机端搜索结果增加排序选择标签</string>
     <string name="minimum_ratings_title">高评分筛选最低评价数</string>
