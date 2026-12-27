@@ -139,12 +139,10 @@ object StreamCacheFilter {
                     key to record(node, keyFor)
                 }
             val removableCasesByKey = LinkedHashMap<String, Int>()
-            val shelfNodeKeys = HashSet<String>()
             val presentationRewrites = HashMap<String, Pair<Field, Any>>()
             for ((key, record) in records) {
                 val presentation = presentationAccessor.invoke(record.node) ?: continue
                 val case = classifier.classify(presentation)
-                if (classifier.isShelf(presentation)) shelfNodeKeys += key
                 if (classifier.isRemovable(case)) {
                     removableCasesByKey[key] = case
                 } else {
@@ -183,35 +181,29 @@ object StreamCacheFilter {
                         record.hasContinuation,
                     )
                 }
-            val shelfKeys =
-                RemovableNodes.parentsOf(
-                    removableCasesByKey.filterValues(classifier::isShelfCard).keys,
-                    parentMap,
-                    shelfNodeKeys,
-                )
-            val removable = removableCasesByKey.keys + shelfKeys
-            var removableKeys = RemovableNodes.select(removable, parentMap)
+            var removableKeys = RemovableNodes.select(removableCasesByKey.keys, parentMap)
             if (!EmptyPageLoader.active &&
                 rootList.isNotEmpty() &&
                 rootList.all { child -> child != null && keyFor(child) in removableKeys }
             ) {
                 // An empty first page makes the Apps tab show "No results found" instead of
-                // fetching more. Without EmptyPageLoader to ask for the next page, one shelf the
-                // person filtered stays.
+                // fetching more. Without EmptyPageLoader to ask for the next page, one shelf
+                // stays.
                 val isUserFilter = { key: String ->
-                    key in shelfKeys || classifier.isUserFilter(removableCasesByKey[key] ?: 0)
+                    classifier.isUserFilter(removableCasesByKey[key] ?: 0)
                 }
                 val rootKeys = rootList.mapNotNull { child -> child?.let(keyFor) }.toSet()
                 val keep =
-                    RemovableNodes.topmost(
-                        removable.filter { it in rootKeys && isUserFilter(it) },
-                        removable,
+                    RemovableNodes.placeholder(
+                        rootKeys,
+                        removableCasesByKey.keys,
                         parentMap,
+                        isUserFilter,
                     )
                 if (keep != null) {
                     removableKeys =
                         RemovableNodes.selectKeeping(
-                            removable,
+                            removableCasesByKey.keys,
                             keep,
                             parentMap,
                             isUserFilter,

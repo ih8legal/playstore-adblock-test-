@@ -45,15 +45,16 @@ internal object RemovableNodes {
         return candidates.firstOrNull { it !in hidden }
     }
 
-    /** The [shelves] that hold at least one of [children], so a matched card takes its shelf. */
-    fun <T> parentsOf(
-        children: Set<T>,
+    fun <T> placeholder(
+        roots: Set<T>,
+        removable: Set<T>,
         parents: Map<T, Parent<T>>,
-        shelves: Set<T>,
-    ): Set<T> =
-        parents
-            .filter { (id, parent) -> id in shelves && parent.childIds.any(children::contains) }
-            .keys
+        isUserFilter: (T) -> Boolean,
+    ): T? {
+        val removableRoots = removable.filter(roots::contains)
+        return topmost(removableRoots.filter(isUserFilter), removable, parents)
+            ?: topmost(removableRoots.filter { parents[it]?.paginated == true }, removable, parents)
+    }
 
     /** The ids of [all] that stay on the page: not removable and not below a removable node. */
     fun <T> survivors(

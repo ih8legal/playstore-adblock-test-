@@ -40,11 +40,6 @@ sealed interface ShelfMatch {
     ) : ShelfMatch {
         constructor(vararg markers: String) : this(markers.toSet())
     }
-
-    /** Any shelf holding cards of the given kind; the shelf goes with the card. */
-    data class Card(
-        val kind: Int,
-    ) : ShelfMatch
 }
 
 enum class FilterSwitch(
@@ -102,8 +97,8 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.ServerLog("cubes_engage_content_cluster", "engage_sdk_content_"),
     ),
-    HIDE_AUDIOBOOK_PICKS(
-        "hide_audiobook_picks",
+    HIDE_BOOKS_AND_AUDIOBOOKS(
+        "hide_books_and_audiobooks",
         FilterCategory.CONTENT,
         // The Apps tab serves its book shelves as promotion_<collection>_genre_filtered.
         shelf =

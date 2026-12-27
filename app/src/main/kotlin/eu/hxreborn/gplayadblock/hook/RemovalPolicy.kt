@@ -10,10 +10,7 @@ interface RemovalPolicy {
     // Cases that come from the person's own filter switches, as opposed to ads.
     fun isUserFilter(case: Int): Boolean = false
 
-    // Cases that match a card whose whole shelf the person wants gone.
-    fun isShelfCard(case: Int): Boolean = false
-
-    // Whether the presentation is a shelf, the only node a matched card takes with it.
+    // Debug builds only: whether the presentation is a shelf, for ShelfRecorder.
     fun isShelf(presentation: Any): Boolean = false
 
     // Debug builds only: the node type and its readable strings, for ShelfRecorder.

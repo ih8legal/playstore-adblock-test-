@@ -184,8 +184,8 @@
     <string name="hide_sports_shelves_summary">Removes the Where to watch shelves for NFL, NBA and other games</string>
     <string name="hide_content_from_apps">Hide content from your apps</string>
     <string name="hide_content_from_apps_summary">Removes Collections from the Apps tab and shelves like Continue listening from the You tab</string>
-    <string name="hide_audiobook_picks">Hide books and audiobooks</string>
-    <string name="hide_audiobook_picks_summary">Removes book, audiobook and audio sample shelves from the Apps tab</string>
+    <string name="hide_books_and_audiobooks">Hide books and audiobooks</string>
+    <string name="hide_books_and_audiobooks_summary">Removes book, audiobook and audio sample shelves from the Apps tab</string>
     <string name="hide_challenges">Hide challenges</string>
     <string name="hide_challenges_summary">Removes the Challenges shelf from the You tab</string>
     <string name="hide_game_streaks">Hide game streaks</string>

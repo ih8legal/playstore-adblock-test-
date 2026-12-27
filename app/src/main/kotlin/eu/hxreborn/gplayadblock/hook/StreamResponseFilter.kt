@@ -116,7 +116,6 @@ object StreamResponseFilter {
             val decodedNodes = IdentityHashMap<Any, Any>()
             val presentationRewrites = IdentityHashMap<Any, Any>()
             val removableCasesById = LinkedHashMap<Any, Int>()
-            val shelfNodeIds = HashSet<Any>()
             for (wrapper in nodeWrappers) {
                 val decoded = decodeNode(wrapper) ?: continue
                 decodedNodes[wrapper] = decoded
@@ -125,9 +124,6 @@ object StreamResponseFilter {
                     presentationRewrites[wrapper] = stripped
                 }
                 val case = classifier.classify(presentation)
-                if (classifier.isShelf(presentation)) {
-                    nodeIdField.get(wrapper)?.let(shelfNodeIds::add)
-                }
                 if (!classifier.isRemovable(case)) continue
                 val id = nodeIdField.get(wrapper) ?: continue
                 removableCasesById[id] = case
@@ -154,41 +150,32 @@ object StreamResponseFilter {
                 }
 
             val parentMap = parents(decodedNodes)
-            val shelfIds =
-                RemovableNodes.parentsOf(
-                    removableCasesById.filterValues(classifier::isShelfCard).keys,
-                    parentMap,
-                    shelfNodeIds,
-                )
-            val removable = removableCasesById.keys + shelfIds
-            var removableIds = RemovableNodes.select(removable, parentMap)
+            var removableIds = RemovableNodes.select(removableCasesById.keys, parentMap)
             val rootChildIds =
                 decodedRoots.values.flatMap { decoded ->
                     val children = rootChildrenField.get(decoded)
                     (children?.let { childIdsField.get(it) } as? List<*>).orEmpty().filterNotNull()
                 }
-            val isUserFilter = { id: Any ->
-                id in shelfIds || classifier.isUserFilter(removableCasesById[id] ?: 0)
-            }
+            val isUserFilter = { id: Any -> classifier.isUserFilter(removableCasesById[id] ?: 0) }
             if (!EmptyPageLoader.active &&
                 rootChildIds.isNotEmpty() &&
                 RemovableNodes.survivors(rootChildIds, removableIds, parentMap).isEmpty()
             ) {
                 // A page with no root child left makes the Apps tab say "No results found" and
                 // never load more. Without EmptyPageLoader to ask for the next page, one root
-                // shelf the person filtered stays. It has to be a root child, or transformRoot
+                // shelf stays. It has to be a root child, or transformRoot
                 // would still drop it through an ancestor.
-                val rootChildSet = rootChildIds.toSet()
                 val keep =
-                    RemovableNodes.topmost(
-                        removable.filter { isUserFilter(it) && it in rootChildSet },
-                        removable,
+                    RemovableNodes.placeholder(
+                        rootChildIds.toSet(),
+                        removableCasesById.keys,
                         parentMap,
+                        isUserFilter,
                     )
                 if (keep != null) {
                     removableIds =
                         RemovableNodes.selectKeeping(
-                            removable,
+                            removableCasesById.keys,
                             keep,
                             parentMap,
                             isUserFilter,

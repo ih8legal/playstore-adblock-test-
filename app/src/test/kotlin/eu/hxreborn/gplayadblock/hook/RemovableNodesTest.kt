@@ -1,6 +1,7 @@
 package eu.hxreborn.gplayadblock.hook
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RemovableNodesTest {
@@ -184,19 +185,31 @@ class RemovableNodesTest {
     }
 
     @Test
-    fun `a matched card takes its shelf with it but not another node that holds it`() {
-        val parents =
-            mapOf(
-                "shelf" to parent("card", "other"),
-                "page" to parent("shelf", "card2"),
-            )
+    fun `the placeholder is a shelf the person filtered before a sponsored one`() {
+        val parents = mapOf("ad" to parent("card", paginated = true), "filtered" to parent("app"))
 
-        val shelves = RemovableNodes.parentsOf(setOf("card", "card2"), parents, setOf("shelf"))
+        val placeholder =
+            RemovableNodes.placeholder(
+                roots = setOf("ad", "filtered"),
+                removable = setOf("ad", "filtered"),
+                parents = parents,
+            ) { it == "filtered" }
 
-        assertEquals(setOf("shelf"), shelves)
-        assertEquals(
-            setOf("card", "card2", "shelf"),
-            RemovableNodes.select(setOf("card", "card2") + shelves, parents) - "page",
-        )
+        assertEquals("filtered", placeholder)
+    }
+
+    @Test
+    fun `a sponsored shelf is the placeholder only when it can load more`() {
+        val removable = setOf("ad", "card")
+
+        fun placeholder(paginated: Boolean) =
+            RemovableNodes.placeholder(
+                roots = setOf("ad"),
+                removable = removable,
+                parents = mapOf("ad" to parent("card", paginated = paginated)),
+            ) { false }
+
+        assertEquals("ad", placeholder(paginated = true))
+        assertNull(placeholder(paginated = false))
     }
 }

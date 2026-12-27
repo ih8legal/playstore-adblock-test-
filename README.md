@@ -6,6 +6,10 @@
 </h1>
 
 <p align="center">
+  <b>English</b> | <a href="https://github.com/hxreborn/playstore-adblock/blob/master/README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   Xposed module that removes ads, sponsored apps, and promoted recommendations from the Google Play Store.
 </p>
 
@@ -20,7 +24,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hxreborn/playstore-adblock/master/assets/demo_dark.gif">
-    <img src="https://raw.githubusercontent.com/hxreborn/playstore-adblock/master/assets/demo_light.gif" width="800" alt="Sponsored apps leave the search results, results sort by downloads, and extra account menu rows disappear">
+    <img src="https://raw.githubusercontent.com/hxreborn/playstore-adblock/master/assets/demo_light.gif" width="800" alt="A sponsored app leaves the search results, results sort by downloads, and unused tabs and account menu rows disappear">
   </picture>
 </p>
 
@@ -58,7 +62,8 @@ Turn on the ones you want in the settings app. Ad blocking works without them:
 - **Account menu**: notification badge, Help & feedback, Personalization, Play Points reminder,
   Notifications & offers, Payments & subscriptions, experimental features, Library, Play Pass,
   Google AI plan
-- **Manage apps & device**: Play Protect, device sync, Ratings & reviews, Contributions
+- **Manage apps & device**: Play Protect, device sync, Ratings & reviews, Contributions,
+  auto-update reminder on the Updates page
 - **Navigation**: the Games, Apps, Books and You tabs, a minimal Search home, the tab Play Store opens on
 - **Play Store updates**: block Play Store self-updates. Other apps still update
 

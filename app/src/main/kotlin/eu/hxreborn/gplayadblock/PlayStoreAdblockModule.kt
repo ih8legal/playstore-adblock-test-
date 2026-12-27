@@ -10,6 +10,7 @@ import eu.hxreborn.gplayadblock.discovery.DexKitResolver
 import eu.hxreborn.gplayadblock.discovery.HookGroup
 import eu.hxreborn.gplayadblock.discovery.ResolvedTargets
 import eu.hxreborn.gplayadblock.discovery.TargetCache
+import eu.hxreborn.gplayadblock.hook.EmptyPageLoader
 import eu.hxreborn.gplayadblock.hook.PresentationClassifier
 import eu.hxreborn.gplayadblock.hook.SearchSuggestionFilter
 import eu.hxreborn.gplayadblock.hook.SpotlightHeaderFilter
@@ -160,6 +161,9 @@ class PlayStoreAdblockModule : XposedModule() {
         targets.spotlightFailure?.let { reason ->
             Logger.warn("spotlight header targets unresolved reason=$reason")
         }
+        targets.pageLoaderFailure?.let { reason ->
+            Logger.warn("page loader targets unresolved reason=$reason")
+        }
         val mismatches = HookGroup.inputMismatches(targets)
 
         fun sponsored() = PresentationClassifier.from(classLoader, targets)
@@ -198,6 +202,11 @@ class PlayStoreAdblockModule : XposedModule() {
                     SpotlightHeaderFilter.install(this, classLoader, targets, spotlight)
                 }
             },
+            targets.pageLoader?.let { pageLoader ->
+                install(HookGroup.PAGE_LOADER, mismatches) {
+                    EmptyPageLoader.install(this, classLoader, pageLoader)
+                }
+            },
         ).toSet()
     }
 
@@ -225,8 +234,14 @@ class PlayStoreAdblockModule : XposedModule() {
     private companion object {
         val REQUIRED_HOOK_GROUPS = setOf(HookGroup.CACHE.label, HookGroup.RESPONSE.label)
         const val FILTERING_UNAVAILABLE_TOAST_DELAY_MS = 3000L
-        const val FILTERING_UNAVAILABLE_MESSAGE =
-            "GPlay Adblock couldn't start. Ads may appear. Check Xposed logs."
+        val FILTERING_UNAVAILABLE_MESSAGE =
+            LocalizedText(
+                english = "GPlay Adblock couldn't start. Ads may appear. Check Xposed logs.",
+                russian =
+                    "GPlay Adblock не запустился. Может появляться реклама. " +
+                        "Проверьте журналы Xposed.",
+                simplifiedChinese = "GPlay Adblock 未能启动，可能会出现广告。请查看 Xposed 日志。",
+            )
         val TARGET_PACKAGE: String = BuildConfig.TARGET_PACKAGE
 
         fun notifyFilteringUnavailable(context: Context) {
@@ -234,8 +249,11 @@ class PlayStoreAdblockModule : XposedModule() {
                 {
                     try {
                         Toast
-                            .makeText(context, FILTERING_UNAVAILABLE_MESSAGE, Toast.LENGTH_LONG)
-                            .show()
+                            .makeText(
+                                context,
+                                FILTERING_UNAVAILABLE_MESSAGE.current(),
+                                Toast.LENGTH_LONG,
+                            ).show()
                     } catch (_: Exception) {
                     }
                 },

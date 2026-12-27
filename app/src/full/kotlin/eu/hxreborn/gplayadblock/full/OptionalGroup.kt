@@ -26,17 +26,11 @@ enum class OptionalGroup(
         ): Set<OptionalGroup> =
             buildSet {
                 add(INSTALL_SESSION_QUEUE)
-                // EmptyPageLoader needs the stream root when a shelf filter can empty a page.
-                if (settings.enabled.any { it.shelf != null }) add(SEARCH_ROOT)
                 settings.enabled.forEach { filter ->
                     when (filter) {
                         FilterSwitch.HIDE_LIVE_OPS,
                         FilterSwitch.HIDE_PRE_REGISTRATION_GAMES,
                         FilterSwitch.HIDE_SEARCH_PROMOTIONS,
-                        -> {
-                            return@forEach
-                        }
-
                         FilterSwitch.HIDE_SHORTS_AND_DRAMAS,
                         FilterSwitch.HIDE_DEVICE_DEALS,
                         FilterSwitch.HIDE_WEBCOMIC_PREVIEWS,
@@ -45,18 +39,18 @@ enum class OptionalGroup(
                         FilterSwitch.HIDE_MOVIES_AND_TV,
                         FilterSwitch.HIDE_SPORTS_SHELVES,
                         FilterSwitch.HIDE_CONTENT_FROM_APPS,
-                        FilterSwitch.HIDE_AUDIOBOOK_PICKS,
-                        FilterSwitch.HIDE_CHALLENGES,
-                        FilterSwitch.HIDE_GAME_STREAKS,
-                        FilterSwitch.HIDE_PLAY_POINTS_REWARDS,
-                        FilterSwitch.HIDE_RECENT_GAMES,
-                        FilterSwitch.HIDE_REVIEW_REQUESTS,
+                        FilterSwitch.HIDE_BOOKS_AND_AUDIOBOOKS,
                         FilterSwitch.HIDE_PLAY_PASS_PROMO,
                         FilterSwitch.HIDE_INTEREST_SURVEY,
                         FilterSwitch.HIDE_GAMES_HIGHLIGHTS,
                         FilterSwitch.HIDE_CONTINUE_PLAYING,
                         FilterSwitch.HIDE_PC_GAMES,
                         FilterSwitch.HIDE_OPEN_BETA_GAMES,
+                        FilterSwitch.HIDE_CHALLENGES,
+                        FilterSwitch.HIDE_GAME_STREAKS,
+                        FilterSwitch.HIDE_PLAY_POINTS_REWARDS,
+                        FilterSwitch.HIDE_RECENT_GAMES,
+                        FilterSwitch.HIDE_REVIEW_REQUESTS,
                         FilterSwitch.HIDE_ACHIEVEMENTS,
                         FilterSwitch.HIDE_GAME_STATS,
                         FilterSwitch.HIDE_FOLLOW_SUGGESTIONS,

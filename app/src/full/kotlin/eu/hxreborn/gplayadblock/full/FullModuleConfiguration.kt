@@ -6,6 +6,7 @@ import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
 import android.widget.Toast
+import eu.hxreborn.gplayadblock.LocalizedText
 import eu.hxreborn.gplayadblock.Logger
 import eu.hxreborn.gplayadblock.VariantSetup
 import eu.hxreborn.gplayadblock.discovery.HookGroup
@@ -14,7 +15,6 @@ import eu.hxreborn.gplayadblock.discovery.TargetCache
 import eu.hxreborn.gplayadblock.hook.AccountMenuFilter
 import eu.hxreborn.gplayadblock.hook.AiPlanFilter
 import eu.hxreborn.gplayadblock.hook.AutoUpdateCardFilter
-import eu.hxreborn.gplayadblock.hook.EmptyPageLoader
 import eu.hxreborn.gplayadblock.hook.ItemStatsRecorder
 import eu.hxreborn.gplayadblock.hook.ManageAppsFilter
 import eu.hxreborn.gplayadblock.hook.PersistentNavFilter
@@ -145,9 +145,6 @@ class FullModuleConfiguration(
                 "search scroll unresolved reason=$it",
             )
         }
-        if (settings.enabled.any { it.shelf != null }) {
-            optionalTargets.searchRoot?.let(::installEmptyPageLoader)
-        }
         val installed =
             groups
                 .filter {
@@ -174,21 +171,6 @@ class FullModuleConfiguration(
                     "requested=${groups.joinToString(",", "[", "]") { it.label }}",
             )
         })
-    }
-
-    private fun installEmptyPageLoader(root: SearchRootTargets) {
-        try {
-            EmptyPageLoader.install(
-                module,
-                root.snapshotConstructor.resolve(classLoader),
-                classLoader.loadClass(root.rootClassName),
-                root.loadNext.resolve(classLoader),
-            )
-        } catch (exception: Exception) {
-            Logger.error("empty page loader unavailable, keeping a placeholder shelf", exception)
-        } catch (error: LinkageError) {
-            Logger.error("empty page loader unavailable, keeping a placeholder shelf", error)
-        }
     }
 
     private fun optionalTargets(groups: Set<OptionalGroup>): OptionalTargets {
@@ -420,8 +402,11 @@ class FullModuleConfiguration(
             {
                 try {
                     Toast
-                        .makeText(application, OPTIONAL_FILTERS_DISABLED_MESSAGE, Toast.LENGTH_LONG)
-                        .show()
+                        .makeText(
+                            application,
+                            OPTIONAL_FILTERS_DISABLED_MESSAGE.current(),
+                            Toast.LENGTH_LONG,
+                        ).show()
                 } catch (_: Exception) {
                 }
             },
@@ -438,9 +423,17 @@ class FullModuleConfiguration(
             )
         private const val CRASH_EXIT_STATUS = 10
         private const val TOAST_DELAY_MILLIS = 3000L
-        private const val OPTIONAL_FILTERS_DISABLED_MESSAGE =
-            "GPlay Adblock turned off its optional filters after repeated Play Store crashes. " +
-                "Ad blocking is still active."
+        private val OPTIONAL_FILTERS_DISABLED_MESSAGE =
+            LocalizedText(
+                english =
+                    "GPlay Adblock turned off its optional filters after repeated " +
+                        "Play Store crashes. Ad blocking is still active.",
+                russian =
+                    "GPlay Adblock отключил дополнительные фильтры после повторных " +
+                        "сбоев Play Market. Блокировка рекламы продолжает работать.",
+                simplifiedChinese =
+                    "Play 商店多次崩溃，GPlay Adblock 已关闭可选过滤项。广告拦截仍然有效。",
+            )
 
         fun readSettings(module: XposedModule): FilterSettings =
             try {

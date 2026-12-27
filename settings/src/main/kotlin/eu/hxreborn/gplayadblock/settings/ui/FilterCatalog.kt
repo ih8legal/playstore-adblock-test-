@@ -101,7 +101,7 @@ internal val FilterSwitch.titleRes: Int
             FilterSwitch.HIDE_MOVIES_AND_TV -> R.string.hide_movies_and_tv
             FilterSwitch.HIDE_SPORTS_SHELVES -> R.string.hide_sports_shelves
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> R.string.hide_content_from_apps
-            FilterSwitch.HIDE_AUDIOBOOK_PICKS -> R.string.hide_audiobook_picks
+            FilterSwitch.HIDE_BOOKS_AND_AUDIOBOOKS -> R.string.hide_books_and_audiobooks
             FilterSwitch.HIDE_CHALLENGES -> R.string.hide_challenges
             FilterSwitch.HIDE_GAME_STREAKS -> R.string.hide_game_streaks
             FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> R.string.hide_play_points_rewards
@@ -193,8 +193,8 @@ internal val FilterSwitch.summaryRes: Int
                 R.string.hide_content_from_apps_summary
             }
 
-            FilterSwitch.HIDE_AUDIOBOOK_PICKS -> {
-                R.string.hide_audiobook_picks_summary
+            FilterSwitch.HIDE_BOOKS_AND_AUDIOBOOKS -> {
+                R.string.hide_books_and_audiobooks_summary
             }
 
             FilterSwitch.HIDE_CHALLENGES -> {
@@ -365,7 +365,7 @@ internal val FilterSwitch.icon: ImageVector
             FilterSwitch.HIDE_MOVIES_AND_TV -> Icons.Outlined.Movie
             FilterSwitch.HIDE_SPORTS_SHELVES -> Icons.Outlined.SportsBasketball
             FilterSwitch.HIDE_CONTENT_FROM_APPS -> Icons.Outlined.Widgets
-            FilterSwitch.HIDE_AUDIOBOOK_PICKS -> Icons.Outlined.Headphones
+            FilterSwitch.HIDE_BOOKS_AND_AUDIOBOOKS -> Icons.Outlined.Headphones
             FilterSwitch.HIDE_CHALLENGES -> Icons.Outlined.EmojiEvents
             FilterSwitch.HIDE_GAME_STREAKS -> Icons.Outlined.LocalFireDepartment
             FilterSwitch.HIDE_PLAY_POINTS_REWARDS -> Icons.Outlined.Redeem
