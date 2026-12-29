@@ -308,6 +308,29 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `the interest survey switch removes its shelf and leaves the others`() {
+        val shelf = FilterSwitch.HIDE_INTEREST_SURVEY.shelf as ShelfMatch.ServerLog
+        val on = policy(shelfMarkers = shelf.markers)
+        val own = listOf("interest_picker_trusted_genome_taxonomy_APPLICATION")
+        val others =
+            listOf(
+                "apps_ratings_and_reviews_APPLICATION",
+                "recommended_for_you_APPLICATION",
+            )
+        for (tag in own) {
+            val presentation = cluster(MULTI_CONTENT_CLUSTER, serverLogs = tag)
+            assertFalse(everyFilterOn.isRemovable(everyFilterOn.classify(presentation)))
+            val case = on.classify(presentation)
+            assertTrue(on.isRemovable(case))
+            assertTrue(on.isUserFilter(case))
+        }
+        for (tag in others) {
+            val presentation = cluster(MULTI_CONTENT_CLUSTER, serverLogs = tag)
+            assertFalse(on.isRemovable(on.classify(presentation)))
+        }
+    }
+
+    @Test
     fun `a device deals filter leaves other shelves of the same cluster type`() {
         val shelf = FilterSwitch.HIDE_DEVICE_DEALS.shelf as ShelfMatch.ServerLog
         val on = policy(shelfMarkers = shelf.markers)

@@ -88,6 +88,11 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(145),
     ),
+    HIDE_INTEREST_SURVEY(
+        "hide_interest_survey",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("interest_picker_"),
+    ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),
