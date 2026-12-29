@@ -182,6 +182,8 @@
     <string name="hide_sports_shelves_summary">Removes shelves like Stream upcoming NFL games</string>
     <string name="hide_content_from_apps">Hide content from your apps</string>
     <string name="hide_content_from_apps_summary">Removes the Content from your apps and Collections shelves</string>
+    <string name="hide_events">Hide events shelves</string>
+    <string name="hide_events_summary">Removes the Events happening now and Events you might like shelves</string>
     <string name="sort_search_results">Sort search results</string>
     <string name="sort_search_results_summary">Adds a Sort chip to search results on phones</string>
     <string name="minimum_ratings_title">Minimum ratings for Highest rated</string>
