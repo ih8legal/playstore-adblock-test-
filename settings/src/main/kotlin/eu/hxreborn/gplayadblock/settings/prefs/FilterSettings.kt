@@ -90,7 +90,7 @@ enum class FilterSwitch(
     HIDE_SPORTS_SHELVES(
         "hide_sports_shelves",
         FilterCategory.CONTENT,
-        shelf = ShelfMatch.Cluster(164),
+        shelf = ShelfMatch.ServerLog("apps_sports_cluster_"),
     ),
     HIDE_CONTENT_FROM_APPS(
         "hide_content_from_apps",
