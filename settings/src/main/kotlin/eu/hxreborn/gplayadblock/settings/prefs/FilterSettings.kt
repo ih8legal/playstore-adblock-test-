@@ -88,6 +88,19 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(145),
     ),
+    HIDE_BOOKS_AND_AUDIOBOOKS(
+        "hide_books_and_audiobooks",
+        FilterCategory.CONTENT,
+        // The Apps tab serves its book shelves as promotion_<collection>_genre_filtered.
+        shelf =
+            ShelfMatch.ServerLog(
+                "audiobook_samples_cluster",
+                "audio_samples_cluster",
+                "_genre_filtered",
+                "our_favorite_picks_collection",
+                "our_favorite_listens_collection",
+            ),
+    ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),

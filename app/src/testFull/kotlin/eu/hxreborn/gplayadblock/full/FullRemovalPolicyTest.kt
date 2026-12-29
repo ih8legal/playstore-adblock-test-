@@ -308,6 +308,39 @@ class FullRemovalPolicyTest {
     }
 
     @Test
+    fun `the books and audiobooks switch removes its shelf and leaves the others`() {
+        val shelf = FilterSwitch.HIDE_BOOKS_AND_AUDIOBOOKS.shelf as ShelfMatch.ServerLog
+        val on = policy(shelfMarkers = shelf.markers)
+        val own =
+            listOf(
+                "audiobook_samples_cluster",
+                "audio_samples_cluster",
+                "promotion_books_deals_genre_filtered",
+                "promotion_audiobook_deals_genre_filtered",
+                "promotion_audiobooks_new_releases_genre_filtered",
+                "promotion_books_global__our_favorite_picks_collection",
+                "promotion_audiobooks_global__our_favorite_listens_collection",
+            )
+        val others =
+            listOf(
+                "promotion_ebook_new_releases",
+                "books_clusters_mrlb_a",
+                "recommended_for_you_APPLICATION",
+            )
+        for (tag in own) {
+            val presentation = cluster(MULTI_CONTENT_CLUSTER, serverLogs = tag)
+            assertFalse(everyFilterOn.isRemovable(everyFilterOn.classify(presentation)))
+            val case = on.classify(presentation)
+            assertTrue(on.isRemovable(case))
+            assertTrue(on.isUserFilter(case))
+        }
+        for (tag in others) {
+            val presentation = cluster(MULTI_CONTENT_CLUSTER, serverLogs = tag)
+            assertFalse(on.isRemovable(on.classify(presentation)))
+        }
+    }
+
+    @Test
     fun `a device deals filter leaves other shelves of the same cluster type`() {
         val shelf = FilterSwitch.HIDE_DEVICE_DEALS.shelf as ShelfMatch.ServerLog
         val on = policy(shelfMarkers = shelf.markers)
