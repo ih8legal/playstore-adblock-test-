@@ -88,6 +88,11 @@ enum class FilterSwitch(
         FilterCategory.CONTENT,
         shelf = ShelfMatch.Cluster(145),
     ),
+    HIDE_PLAY_PASS_PROMO(
+        "hide_play_pass_promo",
+        FilterCategory.CONTENT,
+        shelf = ShelfMatch.ServerLog("play_pass_ipd_cluster"),
+    ),
     SUPPRESS_NOTIFICATION_BADGE("suppress_notification_badge", FilterCategory.ACCOUNT_MENU),
     HIDE_HELP("hide_help", FilterCategory.ACCOUNT_MENU),
     HIDE_PERSONALIZATION("hide_personalization", FilterCategory.ACCOUNT_MENU),

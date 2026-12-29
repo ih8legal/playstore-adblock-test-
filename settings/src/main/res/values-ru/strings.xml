@@ -180,6 +180,8 @@
     <string name="hide_sports_shelves_summary">Убирает разделы с трансляциями матчей NFL, NBA и других лиг</string>
     <string name="hide_content_from_apps">Скрывать контент из ваших приложений</string>
     <string name="hide_content_from_apps_summary">Убирает раздел с контентом из ваших приложений и коллекциями</string>
+    <string name="hide_play_pass_promo">Скрывать рекламу Play Pass</string>
+    <string name="hide_play_pass_promo_summary">Убирает карточку Play Pass со вкладок «Приложения» и «Игры»</string>
     <string name="sort_search_results">Сортировать результаты поиска</string>
     <string name="sort_search_results_summary">Добавляет кнопку «Сортировка» в результаты поиска на телефонах</string>
     <string name="minimum_ratings_title">Минимум оценок для сортировки «По рейтингу»</string>
